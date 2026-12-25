@@ -302,7 +302,7 @@ export class StoreComponent implements OnInit, OnDestroy {
     },
     {
       title: 'Promote Your Lessons',
-      destination: '/promote-your-lessons',
+      destination: '/dashboard/store-manager',
       imageSrc: 'https://mr3anderson.pro/reson_images/promote_your_lessons.jpg',
       description: `Share your expertise. Connect with eager students and grow your teaching studio through our global platform.`,
       category: 'lessons',
@@ -316,7 +316,7 @@ export class StoreComponent implements OnInit, OnDestroy {
     },
     {
       title: 'Other',
-      destination: '/Other',
+      destination: '/music',
       imageSrc: 'https://mr3anderson.pro/reson_images/55.jpg',
       description: 'Expand your horizons. Join our community forums, explore music history, and network with fellow creators. COMING SOON!',
       category: 'lessons',

@@ -106,3 +106,8 @@ broken_links_report.csv
 check_mp3.py
 
 .angular/
+
+# AI codebase bundles
+repomix-output.*
+reson-bundle.txt
+repomix-*.xml

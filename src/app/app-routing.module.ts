@@ -54,7 +54,7 @@ const routes: Routes = [
   { path: 'music-events', component: MusicEventConcertPromotionComponent },
   { path: 'promote-your-lessons', component: PromoteYourLessonsComponent },
   { path: 'sign-in', component: SignInComponent },
-  { path: 'sign-up', component: SignUpComponent },
+  { path: 'sign-up', redirectTo: 'register', pathMatch: 'full' },
   { 
   path: 'dashboard',
   component: DashboardComponent,
@@ -77,6 +77,7 @@ const routes: Routes = [
   ]
 },
   
+{ path: '**', redirectTo: '' }
   // { path: 'user-profile', component: UserProfileComponent, canActivate: [AuthGuard] },
 ];
 

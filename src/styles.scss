@@ -2,11 +2,11 @@
 @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap");
 
 :root {
-  :root {
-    /* These are your fallback default colors if no theme is applied */
-    --primary-theme: #121212; /* Your dark obsidian background */
-    --text-theme: #d4af37; /* Your gold accent color */
-  }
+  --primary-theme: #d4af37;
+  --secondary-theme: #aa8c2c;
+  --accent-theme: #ffffff;
+  --surface-theme: #050505;
+  --text-theme: #050505;
   --gold-primary: #d4af37;
   --gold-gradient: linear-gradient(
     135deg,
@@ -17,6 +17,22 @@
   --obsidian: #050505;
   --ivory: #f5f5f0;
 }
+// :root {
+//   :root {
+//     /* These are your fallback default colors if no theme is applied */
+//     --primary-theme: #121212; /* Your dark obsidian background */
+//     --text-theme: #d4af37; /* Your gold accent color */
+//   }
+//   --gold-primary: #d4af37;
+//   --gold-gradient: linear-gradient(
+//     135deg,
+//     #8a642a 0%,
+//     #d4af37 50%,
+//     #f3e5ab 100%
+//   );
+//   --obsidian: #050505;
+//   --ivory: #f5f5f0;
+// }
 
 .auth-wrapper {
   display: flex;
