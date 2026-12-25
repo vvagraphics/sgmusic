@@ -1,0 +1,28 @@
+<div class="deal-overture-container">
+    <header class="overture-header">
+        <span class="gold-tag">Overture</span>
+        <h2 class="overture-title">Exclusive Offerings</h2>
+    </header>
+
+    <div class="deal-grid">
+        <div class="deal-card" *ngFor="let card of section2Cards; let i = index" [routerLink]="['/store']"
+            (click)="scrollToFragment(card.destination)" [fragment]="card.destination">
+
+            <div class="image-portal">
+                <div class="gold-badge" *ngIf="card.isLimitedDeal">
+                    <span>{{ card.dealTitle }}</span>
+                </div>
+
+                <img [src]="card.imageSrc" [alt]="card.altText" class="grayscale-focus" />
+            </div>
+
+            <div class="deal-info">
+                <h3 class="deal-category">LIMITED EDITION</h3>
+                <h2 class="item-title">{{ card.title }}</h2>
+                <p class="item-description" [ngClass]="{'timer-urgent': isUrgent}">{{ card.description }}</p>
+
+                <span class="action-link">Reserve Now</span>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,279 @@
+// Brand Colors & Fonts [cite: 8-17]
+$obsidian: #050505;
+$gold-primary: #d4af37;
+$ivory: #f5f5f0;
+$graphite: #333333;
+$midnight-sapphire: #0a1128;
+
+// New High-Contrast Luxury Accents
+$royal-amethyst: #1a0826; // Deep operatic velvet purple
+$ocean-teal: #042429; // Rich, saturated deep-sea teal
+$crimson-maroon: #2b0404; // Deep luxury leather / Stradivarius violin wood
+
+// Bright Metallic Highlight
+$champagne-flash: #fef1c9; // Bright reflective champagne gold
+
+$gold-leaf-gradient: linear-gradient(
+  135deg,
+  #8a642a 0%,
+  #d4af37 50%,
+  #f3e5ab 100%
+);
+$font-headings: "Cinzel", serif;
+$font-body: "Playfair Display", serif;
+
+.hall-container {
+  background-color: $obsidian;
+  color: $ivory;
+  overflow-x: hidden;
+}
+
+// --- HERO VIDEO ULTRAWIDE FIX ---
+// change this to adjust the black section under hero
+.hero-video-wrapper {
+  position: relative;
+  width: 100%;
+  height: 75vh;
+  min-height: 400px;
+  max-height: 850px;
+  overflow: hidden;
+
+  .hero-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle,
+      rgba($obsidian, 0) 20%,
+      rgba($obsidian, 0.95) 100%
+    );
+  }
+}
+
+// --- SHARED HEADERS ---
+.hall-content {
+  padding: 80px 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.hall-header {
+  margin-bottom: 4rem;
+  text-align: center;
+
+  .category-tag {
+    font-family: $font-headings;
+    color: $gold-primary;
+    font-size: 0.8rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .hall-title {
+    font-family: $font-headings;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin: 0;
+  }
+}
+
+.gold-accent-line {
+  width: 60px;
+  height: 2px;
+  background: $gold-leaf-gradient;
+  margin: 1.5rem auto 0;
+}
+
+.gold-accent-line-separator {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, $graphite, transparent);
+  margin: 2rem 0;
+}
+
+// --- THE GRID: PREVENTS JUMPING & SCALES PERFECTLY ---
+.symmetrical-card-grid {
+  display: grid;
+  // Auto-fit drops cards down gracefully on smaller screens
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  width: 100%;
+
+  .hall-card {
+    position: relative;
+    padding: 15px;
+    box-sizing: border-box;
+    background: $obsidian;
+    border: 1px solid transparent;
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    background-image:
+      linear-gradient($obsidian, $obsidian),
+      linear-gradient(
+        135deg,
+        $royal-amethyst 0%,
+        $gold-primary 40%,
+        $champagne-flash 60%,
+        $royal-amethyst 100%
+      );
+    transition:
+      transform 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+      box-shadow 0.4s ease;
+
+    .image-wrapper {
+      overflow: hidden;
+      height: 220px;
+      width: 100%;
+
+      .grayscale-focus {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+      }
+    }
+
+    .hall-card-text {
+      padding: 2rem 1rem 1rem 1rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      .item-title {
+        font-family: $font-headings;
+        font-size: 1.35rem;
+        color: $gold-primary;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 15px;
+      }
+
+      .item-description {
+        font-family: $font-body;
+        color: $ivory;
+        opacity: 0.7;
+        font-size: 0.9rem;
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+
+      .action-hint {
+        margin-top: auto;
+        color: $ivory;
+        font-size: 0.65rem;
+        letter-spacing: 2px;
+        border-bottom: 1px solid rgba($ivory, 0.3);
+        padding-bottom: 4px;
+      }
+    }
+
+    &:hover {
+      transform: scale(1.02);
+      box-shadow:
+        0 0 0 1px rgba($champagne-flash, 0.4),
+        0 20px 40px rgba($royal-amethyst, 0.8);
+
+      .image-wrapper .grayscale-focus {
+        transform: scale(1.05);
+      }
+
+      .action-hint {
+        color: $gold-primary;
+        border-bottom-color: $gold-primary;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) and (orientation: portrait) {
+  .hero-video-wrapper {
+    height: auto;
+    min-height: auto;
+    max-height: none;
+
+    .hero-video {
+      object-fit: contain;
+    }
+
+    .hero-overlay {
+      // Optional: Lighten the overlay if it makes the small video too dark
+      background: radial-gradient(
+        circle,
+        rgba($obsidian, 0) 50%,
+        rgba($obsidian, 0.7) 100%
+      );
+    }
+  }
+
+  // --- RESPONSIVE OVERRIDES ---
+
+  @media (max-width: 480px) and (orientation: portrait) {
+    .hero-video-wrapper {
+      // 1. Let the container height be defined by the video's natural scale
+      height: auto;
+      min-height: auto;
+      max-height: none;
+      padding-top: 80px; // Optional: Add some top padding to prevent the video from being too close to the header
+
+      .hero-video {
+        // 2. Switch from 'cover' to 'contain' to show the full width
+        object-fit: contain;
+      }
+
+      .hero-overlay {
+        // 3. Optional: Adjust the overlay so it doesn't "wash out" the smaller video
+        background: rgba($obsidian, 0.4);
+      }
+    }
+
+    // Optional: If the title looks too big now that the video is smaller
+    // .hall-header .hall-title {
+    //   font-size: 1.8rem;
+    // }
+  }
+  .mobile-hero-logo {
+    display: block !important; // Ensure it shows up
+    position: absolute;
+    top: 2%; // Moves it down slightly from the top
+    left: 55%; // Moves the LEFT edge to the center of the screen
+    transform: translateX(-50%); // Pulls it back by half its own width
+
+    width: 50%; // Change this percentage to resize the logo (e.g., 40% for smaller)
+    max-width: 200px; // Prevents it from getting too big on large phones
+    z-index: 30;
+
+    // 2. Ensure the SVG inside fills that container properly
+    .reson-logo {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto; // Just in case
+    }
+
+    // 3. Ensure the link doesn't add weird offset padding
+    a {
+      display: block;
+      width: 100%;
+      text-decoration: none;
+    }
+  }
+}
+.mobile-hero-logo {
+  display: none; // Hidden on desktop
+  position: absolute;
+  z-index: 20; // Higher than the video and overlay
+}
+
+.hall-content.hero-text-content {
+  padding: 20px !important;
+}

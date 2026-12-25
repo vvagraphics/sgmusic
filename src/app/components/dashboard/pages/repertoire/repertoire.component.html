@@ -1,0 +1,25 @@
+<div class="repertoire-view animate-fade-in">
+    <header class="section-header">
+        <h2 class="serif-font">Digital <span class="gold-text">Program</span></h2>
+        <p>Your personal library of purchased stems, masterclasses, and digital assets.</p>
+    </header>
+
+    <div class="dashboard-grid">
+        <div class="glass-box library-card" *ngFor="let item of digitalLibrary">
+            <div class="card-image">
+                <img [src]="item.imageUrl" [alt]="item.name"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                <div class="fallback-img"><i class="fas fa-music"></i></div>
+            </div>
+            <div class="card-body">
+                <span class="badge">{{ item.type }}</span>
+                <h3>{{ item.name }}</h3>
+                <p class="text-muted">{{ item.description }}</p>
+            </div>
+            <div class="card-footer">
+                <button class="btn-outline-gold w-100" (click)="downloadItem(item.fileUrl, item.id, item.name)">
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

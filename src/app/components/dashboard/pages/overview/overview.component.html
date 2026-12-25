@@ -1,0 +1,97 @@
+<div class="overview-content animate-fade-in">
+
+    <div class="glass-box smart-action-banner">
+        <div class="banner-icon"><i class="fas fa-brain"></i></div>
+        <div class="banner-text">
+            <span class="badge">{{ smartTip.type }}</span>
+            <p>{{ smartTip.message }}</p>
+        </div>
+        <button class="btn-solid-gold">{{ smartTip.actionText }}</button>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="glass-box stat-box">
+            <div class="box-header">
+                <h3>Available Payout</h3>
+                <i class="fas fa-wallet text-muted"></i>
+            </div>
+            <div class="wallet-content">
+                <h2 class="massive-number">${{ financials.availablePayout | number:'1.2-2' }}</h2>
+                <p class="pending-text">+${{ financials.pendingClearance }} pending clearance</p>
+                <button class="btn-outline-gold mt-3" routerLink="/dashboard/wallet">Withdraw Funds</button>
+            </div>
+        </div>
+
+        <div class="glass-box graph-box">
+            <div class="box-header">
+                <h3>Revenue DNA</h3>
+                <span class="badge-outline">Last 30 Days</span>
+            </div>
+            <div class="donut-chart-container">
+                <div class="css-donut">
+                    <div class="donut-hole"></div>
+                </div>
+                <div class="donut-legend">
+                    <div class="legend-item"><span class="dot gold"></span> Store Merch (45%)</div>
+                    <div class="legend-item"><span class="dot light-gold"></span> Academy (35%)</div>
+                    <div class="legend-item"><span class="dot dark-gold"></span> Streaming (20%)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-box academy-box">
+            <div class="box-header">
+                <h3>The Live Stage</h3>
+                <p class="tracker-text">{{ nextLesson.totalAttended }} Lessons Taught</p>
+            </div>
+            <div class="live-stage-content">
+                <div class="pulse-ring"></div>
+                <div class="lesson-details">
+                    <h4>{{ nextLesson.student }}</h4>
+                    <p>{{ nextLesson.topic }}</p>
+                    <h5 class="gold-text"><i class="fas fa-clock"></i> {{ nextLesson.time }}</h5>
+                </div>
+                <button class="btn-outline-gold">Launch Room</button>
+            </div>
+        </div>
+
+        <div class="glass-box order-box">
+            <div class="box-header">
+                <h3>Order Pulse</h3>
+                <a class="link-gold">View All Activity</a>
+            </div>
+            <table class="elegant-table">
+                <tbody>
+                    <tr *ngFor="let order of orderHistory">
+                        <td><strong>{{ order.item }}</strong></td>
+                        <td class="text-muted">{{ order.destination }}</td>
+                        <td>
+                            <span class="status-pill" [ngClass]="{'alert': order.status === 'Needs Label'}">
+                                {{ order.status }}
+                            </span>
+                        </td>
+                        <td class="text-right gold-text">${{ order.amount }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="glass-box trending-box">
+            <div class="box-header">
+                <h3>Network Trending</h3>
+                <i class="fas fa-fire text-muted"></i>
+            </div>
+            <ul class="trending-list">
+                <li *ngFor="let item of trendingProducts">
+                    <div class="trend-info">
+                        <h4>{{ item.name }}</h4>
+                        <p>{{ item.category }}</p>
+                    </div>
+                    <div class="trend-stat text-success">{{ item.trend }}</div>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</div>

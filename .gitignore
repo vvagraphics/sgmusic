@@ -1,0 +1,108 @@
+# See http://help.github.com/ignore-files/ for more about ignoring files.
+
+# Compiled output
+/dist
+/tmp
+/out-tsc
+/bazel-out
+
+# Node
+/node_modules
+npm-debug.log
+yarn-error.log
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# Miscellaneous
+/.angular/cache
+.sass-cache/
+/connect.lock
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+
+# .gitignore
+
+# /src/environments/environment.ts
+# /src/environments/environment.gitmore.ts
+/proxy.conf.json
+
+# Environment Variables
+.env.*
+.env.local
+.env
+src\environments\environment.ts
+environment.ts
+
+
+# System files
+.DS_Store
+Thumbs.db
+# sgmusic\src\environments\environment.ts
+# environment.ts
+sgmusic\.firebaserc
+sgmusic\src\assets\music    
+sgmusic\src\assets\music*
+sgmusic\src\app\login\login.php
+
+# firebase
+firebase-admin-key.json
+
+#other
+my_products_audit.csv
+lyrics-analysis*.json
+lyrics-analysis (1).json
+lyrics-analysis (2).json
+lyrics-analysis.json
+
+oldapp.js
+seed.js
+pulltoCSV.js
+pull.js
+products.json
+src\assets\music*
+.vercel
+.env*.local
+deleteGuestUsers.js
+
+firebase-admin-key.json
+push_songs.js
+seed.js
+push_songs copy.js
+createtags.js
+firebase_ready_songs.csv
+products.json
+pulltoCSVtags.js
+seed.js
+songs_audit.csv
+deleteGuestAccounts.js
+firebase_ready_songs.csv
+src\assets\data\tags-manifest.json
+
+# Google Cloud SDK
+google-cloud-sdk/
+.gcloud/
+bin/sdk/
+
+# Local config
+cors.json
+broken_links_report.csv
+check_mp3.py
+
+.angular/

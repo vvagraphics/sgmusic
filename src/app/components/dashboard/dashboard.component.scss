@@ -1,0 +1,270 @@
+/* Core Variables */
+:host {
+  --black-bg: #030303;
+  --gold-primary: #d4af37;
+  --gold-light: #f3d56a;
+  --gold-dark: #8a7322;
+  --text-main: #ffffff;
+  --text-muted: #888888;
+  --glass-bg: rgba(255, 255, 255, 0.01);
+  --glass-border: rgba(212, 175, 55, 0.25);
+  font-family: "Inter", sans-serif;
+}
+
+.reson-dashboard {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--black-bg);
+  background-image: radial-gradient(
+    circle at 15% 50%,
+    rgba(212, 175, 55, 0.03),
+    transparent 25%
+  );
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+/* Sidebar Styling */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 260px;
+  background: var(--black-bg);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  padding-bottom: 100px;
+  box-sizing: border-box;
+
+  &.open {
+    transform: translateX(0);
+  }
+  .nav-menu {
+    flex: 1; /* This pushes the footer to the bottom of the available space */
+    overflow-y: auto;
+  }
+
+  .sidebar-footer {
+    padding: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.2); /* Slight contrast to show it's a footer */
+  }
+
+  .sidebar-trigger {
+    position: absolute;
+    right: -45px;
+    top: 100px;
+    width: 45px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--glass-border);
+    border-left: none;
+    border-radius: 0 12px 12px 0;
+    color: var(--gold-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    box-shadow: 5px 0 15px rgba(0, 0, 0, 0.3);
+
+    &:hover {
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--gold-light);
+    }
+  }
+
+  .brand-section {
+    padding: 40px 30px;
+  }
+  .nav-menu {
+    padding: 0 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .nav-link {
+    padding: 12px 20px;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: 0.3s;
+    &:hover {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-main);
+    }
+    &.active {
+      background: rgba(212, 175, 55, 0.05);
+      color: var(--gold-primary);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+    }
+  }
+}
+
+/* Updated Overlay: No blur, just a subtle dim */
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0);
+  z-index: 999;
+  animation: fadeIn 0.3s ease;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: all 0.3s ease;
+
+  &.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
+
+/* Page Container & Animations */
+.main-content {
+  flex-grow: 1;
+  padding: 40px 60px;
+  transition: margin-left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+  &.shifted {
+    margin-left: 260px;
+  }
+}
+
+.page-container {
+  position: relative; /* Crucial for Angular Animations to layer pages */
+  width: 100%;
+  min-height: 80vh;
+}
+
+/* Executive Glass Box */
+.glass-box {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 24px;
+  transition: all 0.4s ease;
+  &:hover {
+    border-color: rgba(212, 175, 55, 0.6);
+    transform: translateY(-2px);
+  }
+}
+
+/* Typography & Grid */
+.dashboard-header {
+  margin-bottom: 30px;
+  h1 {
+    font-family: "Playfair Display", serif;
+    font-size: 2.2rem;
+    margin: 0;
+  }
+  .gold-text {
+    color: var(--gold-primary);
+    font-style: italic;
+  }
+}
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+}
+.wallet-box,
+.graph-box,
+.academy-box {
+  grid-column: span 4;
+}
+.order-box {
+  grid-column: span 8;
+}
+.trending-box {
+  grid-column: span 4;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: 20px 15px;
+    margin-left: 0 !important;
+  }
+
+  .dashboard-header {
+    margin-left: 50px; /* Adjust this value (e.g., 60px) if you need more space */
+    margin-top: 10px; /* Optional: adds a little breathing room from the top */
+
+    h1 {
+      font-size: 1.8rem; /* Optional: slightly smaller font for mobile screens */
+    }
+  }
+
+  .sidebar {
+    width: 280px;
+    .sidebar-trigger {
+      right: -50px;
+      top: 100px;
+    }
+  }
+}
+
+.sidebar-footer {
+  .user-profile-summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+
+    &:hover {
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .mini-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-primary);
+      object-fit: cover;
+    }
+
+    .user-text {
+      display: flex;
+      flex-direction: column;
+
+      .name {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #fff;
+      }
+
+      .action {
+        font-size: 0.7rem;
+        color: var(--gold-primary);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+    }
+  }
+}

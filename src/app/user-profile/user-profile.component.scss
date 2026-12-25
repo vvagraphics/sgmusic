@@ -1,0 +1,302 @@
+/* --- RESON THEME VARIABLES --- */
+:host {
+  --gold-primary: #d4af37;
+  --text-muted: #888888;
+  --glass-bg: rgba(255, 255, 255, 0.02);
+  --glass-border: rgba(212, 175, 55, 0.3);
+}
+
+.profile-view {
+  padding: 40px;
+  max-width: 1200px;
+  margin-left: 60px; /* Space for the sidebar trigger icon */
+  animation: fadeIn 0.8s ease-out;
+}
+
+.section-header {
+  margin-bottom: 40px;
+  h2 {
+    font-size: 2.5rem;
+    margin: 0;
+    font-family: "Playfair Display", serif;
+    letter-spacing: -1px;
+  }
+  p {
+    color: var(--text-muted);
+    margin-top: 8px;
+    font-size: 1.1rem;
+  }
+}
+
+/* --- THE GRID LAYOUT --- */
+.profile-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.glass-box {
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* --- THE AVATAR SYSTEM (FIXED LAYERING) --- */
+.identity-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.avatar-wrapper {
+  position: relative; /* REQUIRED: This is the anchor for the badge */
+  width: 180px; /* Force a size so the container doesn't collapse */
+  height: 180px;
+  margin: 0 auto 30px auto;
+  cursor: pointer;
+  border-radius: 50%;
+  background: #111; /* Fallback if the image doesn't load */
+
+  .profile-avatar {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid #d4af37; /* Gold border stays even if image fails */
+    padding: 5px;
+    object-fit: cover;
+    z-index: 1;
+    transition: all 0.3s ease;
+
+    &.uploading {
+      filter: blur(4px) brightness(0.4);
+    }
+  }
+
+  .upload-overlay {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0; /* Hidden until hover or syncing */
+    transition: opacity 0.3s ease;
+    color: #d4af37;
+    pointer-events: none;
+
+    &.is-syncing {
+      opacity: 1;
+    }
+
+    i {
+      font-size: 1.5rem;
+      margin-bottom: 5px;
+    }
+    span {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+  }
+
+  /* Show overlay on hover */
+  &:hover .upload-overlay {
+    opacity: 1;
+  }
+
+  .role-badge {
+    position: absolute; /* Breaks it out of the center flow */
+    bottom: 15px; /* Locks to bottom */
+    right: 15px; /* Locks to right */
+    z-index: 5;
+    background: #d4af37;
+    color: #000;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    white-space: nowrap;
+    pointer-events: none; /* Badge won't block the click to the input */
+  }
+}
+
+/* --- FORM & IDENTITY INFO --- */
+.gold-text {
+  color: var(--gold-primary);
+  margin-bottom: 5px;
+  font-size: 1.6rem;
+}
+
+.email-text {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 25px;
+}
+
+.identity-stats {
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 20px;
+
+  .stat-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    .label {
+      color: #666;
+      text-transform: uppercase;
+    }
+    .value.success {
+      color: #2ecc71;
+      font-weight: 600;
+    }
+  }
+}
+
+.box-title {
+  margin-top: 0;
+  margin-bottom: 30px;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+.form-group {
+  margin-bottom: 25px;
+  label {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+}
+
+.glass-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  padding: 16px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+
+  &:focus {
+    outline: none;
+    border-color: var(--gold-primary);
+    background: rgba(212, 175, 55, 0.05);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
+  }
+}
+
+.btn-solid-gold {
+  background: var(--gold-primary);
+  color: #000;
+  border: none;
+  padding: 18px 40px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  &:hover:not(:disabled) {
+    background: #f1c40f;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.danger-zone {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+
+  .btn-text-danger {
+    background: none;
+    border: none;
+    color: #e74c3c;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: 0.3s;
+    &:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+  }
+}
+
+/* --- ANIMATIONS --- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 992px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+  .profile-view {
+    margin-left: 0;
+    padding: 20px;
+  }
+  .avatar-wrapper {
+    width: 160px;
+    height: 160px;
+  }
+}
+.upload-requirements {
+  margin-top: 15px;
+  text-align: center;
+
+  p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin: 4px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    i {
+      color: var(--gold-primary);
+      font-size: 0.8rem;
+    }
+  }
+}

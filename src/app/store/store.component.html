@@ -1,0 +1,92 @@
+<div class="hall-container">
+
+    <div class="hero-carousel-container" (touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)"
+        (mousedown)="onMouseDown($event)" (mouseup)="onMouseUp($event)" (mouseleave)="onMouseLeave($event)">
+    
+        <div class="hero-carousel">
+            <div class="carousel-slide" *ngFor="let slide of carouselItems; let i = index"
+                [class.active]="i === currentSlide">
+    
+                <div class="slide-background-wrapper">
+                    <img *ngIf="slide.safeImageSrc" [src]="slide.safeImageSrc" alt="" class="slide-background" draggable="false">
+                    <div class="slide-overlay"></div>
+                </div>
+
+                <div class="slide-content">
+                    <span class="category-tag gold-tag">{{ slide.tag }}</span>
+                    <h1 class="hall-title slide-title">{{ slide.title }}</h1>
+                    <p class="slide-subtitle">{{ slide.subtitle }}</p>
+                    <button class="gold-action-btn" (click)="navigateTo(slide.destination)">
+                        {{ slide.actionText }}
+                    </button>
+                </div>
+            </div>
+
+            <div class="carousel-indicators">
+                <button class="indicator-dot" *ngFor="let slide of carouselItems; let i = index"
+                    [class.active]="i === currentSlide" (click)="setSlide(i)" aria-label="Change slide">
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <section class="hall-section hall-theme-obsidian" id="merch-group" aria-labelledby="merch-heading">
+        <div class="gold-accent-line"></div>
+
+        <div class="hall-content">
+            <header class="hall-header">
+                <span class="category-tag">Collection</span>
+                <h2 class="hall-title" id="merch-heading">Merchandise</h2>
+            </header>
+
+            <div class="bento-grid">
+                <mat-card class="hall-card bento-card" *ngFor="let card of section1Cards; let i = index"
+                    [ngClass]="getBentoClass(i)">
+
+                    <button class="hall-card-button" (click)="navigateToProductCategory(card.category)">
+                        <div class="hall-card-inner">
+                            <img *ngIf="card.safeImageSrc" [src]="card.safeImageSrc" alt="" class="vibrant-focus" />
+
+                            <div class="hall-card-text glass-effect">
+                                <span class="action-hint">Explore Category</span>
+                                <h3 class="item-title">{{ card.title }}</h3>
+                                <p class="item-description" *ngIf="getBentoClass(i) !== 'bento-small'">
+                                    {{ card.description }}
+                                </p>
+                            </div>
+                        </div>
+                    </button>
+                </mat-card>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="hall-section hall-theme-obsidian" id="promote-group" aria-labelledby="promote-heading">
+        <div class="hall-content">
+            <header class="hall-header">
+                <span class="category-tag">Services</span>
+                <h2 class="hall-title" id="promote-heading">Discover More</h2>
+            </header>
+    
+            <div class="editorial-overlap-grid">
+                <button class="editorial-card" *ngFor="let card of section2Cards" (click)="navigateTo(card.destination)">
+    
+                    <div class="image-stage">
+                        <img *ngIf="card.safeImageSrc" [src]="card.safeImageSrc" alt="" />
+                    </div>
+    
+                    <div class="text-stage">
+                        <span class="action-hint">Explore</span>
+                        <h3 class="item-title">{{ card.title }}</h3>
+                        <div class="gold-divider"></div>
+                        <p class="item-description">{{ card.description }}</p>
+                    </div>
+    
+                </button>
+            </div>
+    
+        </div>
+    </section>
+
+</div>

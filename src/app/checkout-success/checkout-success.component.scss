@@ -1,0 +1,7 @@
+@import "../components/checkout/checkout.component.scss";
+
+// Add any success-specific tweaks here
+.success-icon {
+  color: $gold-primary;
+  font-size: 4rem;
+}

@@ -1,0 +1,52 @@
+<div class="hall-container">
+  <div class="hall-content">
+    <div class="auth-card-wrapper">
+      <section class="hall-card">
+        <header class="hall-header">
+          <span class="category-tag">Access</span>
+          <h1 class="hall-title">Sign In</h1>
+          <div class="gold-accent-line"></div>
+        </header>
+
+
+        <div class="form-group">
+          <input type="email" class="reson-input" placeholder="Email Address" #userName required>
+        </div>
+
+
+        <div class="form-group">
+          <input type="password" class="reson-input" placeholder="Password" #userPassword required>
+        </div>
+
+
+        <button type="button" class="gold-action-btn" (click)="onSignIn(userName.value, userPassword.value)">
+          Enter the Hall
+        </button>
+
+
+        <div class="divider">
+          <span>OR</span>
+        </div>
+
+
+        <button type="button" class="btn-google-reson" (click)="authService.GoogleAuth()">
+          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+          Continue with Google
+        </button>
+
+
+        <button type="button" class="gold-action-btn outline" (click)="onTesterAuth()">
+          <i class="fas fa-user-secret"></i> Sign in as Tester
+        </button>
+
+
+        <div class="auth-links">
+          <p>Forgot Password?
+            <a routerLink="/forgot-password" class="gold-link">Reset</a>
+          </p>
+          <p>New to the Hall? <a routerLink="/register" class="gold-link">Register here</a></p>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

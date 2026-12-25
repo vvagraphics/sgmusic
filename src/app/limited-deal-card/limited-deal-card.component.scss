@@ -1,0 +1,193 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap");
+
+:host {
+  display: block;
+  width: 100%;
+}
+// Local Variables (Referencing Style Guide)
+$obsidian: #050505;
+$gold-primary: #d4af37;
+$gold-leaf-gradient: linear-gradient(
+  135deg,
+  #8a642a 0%,
+  #d4af37 50%,
+  #f3e5ab 100%
+);
+$ivory: #f5f5f0;
+$font-headings: "Cinzel", serif;
+$font-body: "Playfair Display", serif;
+
+.deal-overture-container {
+  padding: 80px 0;
+  background-color: $obsidian;
+  @media (min-width: 1600px) {
+    max-width: 1600px;
+    margin: 0 auto;
+  } // Ultrawide protection
+}
+
+.overture-header {
+  text-align: center;
+  margin-bottom: 60px;
+
+  .gold-tag {
+    font-family: $font-headings;
+    color: $gold-primary;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+  }
+
+  .overture-title {
+    font-family: $font-headings;
+    color: $ivory;
+    font-size: 3rem;
+    letter-spacing: 8px;
+    margin-top: 10px;
+  }
+}
+
+.deal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  // padding: 0 1%;
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr; // Force single column on small phones
+    // padding: 0 10px;
+  }
+}
+
+.deal-card {
+  position: relative;
+  cursor: pointer;
+  border-radius: 5% !important;
+  overflow: hidden;
+  transition: all 0.5s ease;
+  z-index: 2;
+  border: 1px solid rgba($gold-primary, 0.3);
+
+  .image-portal {
+    position: relative;
+    overflow: hidden;
+    height: 400px;
+    border: 1px solid rgba($gold-primary, 0.2);
+
+    .grayscale-focus {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) brightness(0.6); // Base state
+      transition: all 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+    &:hover,
+    &:focus-within {
+      transform: translateY(-6px);
+      box-shadow: 0 5px 20px rgba($gold-primary, 0.1);
+
+      .grayscale-focus {
+        filter: grayscale(0%) brightness(1) !important; /* Forces the color bloom [cite: 1267] */
+        transform: scale(1.05); /* [cite: 1268] */
+      }
+
+      .action-link {
+        border-bottom-color: $gold-primary; /* [cite: 1271] */
+        padding-right: 10px;
+      }
+    }
+    .gold-badge {
+      position: absolute;
+      top: 20px;
+      left: -35px;
+      background: $gold-leaf-gradient;
+      padding: 10px 40px;
+      transform: rotate(-45deg);
+      z-index: 10;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+
+      span {
+        font-family: $font-headings;
+        color: $obsidian;
+        font-weight: 700;
+        font-size: 0.7rem;
+        letter-spacing: 1px;
+      }
+    }
+  }
+
+  .deal-info {
+    padding: 25px 30px; // Added 30px to left and right
+    text-align: left;
+
+    .deal-category {
+      font-family: $font-headings;
+      color: $gold-primary;
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+    }
+
+    .item-title {
+      font-family: $font-headings;
+      color: $ivory;
+      font-size: 1.8rem;
+      margin: 10px 0;
+      line-height: 1.2;
+    }
+
+    .item-description {
+      margin-bottom: 15px;
+      font-family: $font-body;
+      color: rgba($ivory, 0.7);
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    .action-link {
+      display: inline-block;
+      margin-top: 20px;
+      font-family: $font-headings;
+      color: $gold-primary;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      border-bottom: 1px solid transparent;
+      transition: all 0.3s ease;
+    }
+  }
+
+  // Hover States
+  // &:hover {
+  //   transform: translateY(-5px);
+
+  //   .grayscale-focus {
+  //     filter: grayscale(0%) brightness(1);
+  //     transform: scale(1.05);
+  //   }
+
+  //   .action-link {
+  //     border-bottom-color: $gold-primary;
+  //     padding-right: 10px;
+  //   }
+  // }
+}
+.deal-card {
+  .grayscale-focus {
+    filter: grayscale(100%) brightness(0.6); // Default dimmed [cite: 365]
+    transition: all 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+
+  // Trigger color when scrolled into view OR hovered
+  &.in-view .grayscale-focus,
+  &:hover .grayscale-focus {
+    filter: grayscale(0%) brightness(1) !important; // Full color [cite: 373]
+    transform: scale(1.02);
+  }
+}
+.item-description {
+  transition: color 0.5s ease; // Smooth color transition
+
+  // &.timer-urgent {
+  //   color: #ff4d4d !important; // Elegant red for urgency
+  //   font-weight: 700;
+  // text-shadow: 0 0 10px rgba(255, 77, 77, 0.3);
+  // }
+}

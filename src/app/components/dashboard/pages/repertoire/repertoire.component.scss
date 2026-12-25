@@ -1,0 +1,112 @@
+.repertoire-view {
+  padding: 10px;
+  margin: 0 auto 0 20px;
+}
+
+.section-header {
+  margin-bottom: 30px;
+  h2 {
+    font-family: "Playfair Display", serif; /* Inheriting your serif choice */
+    font-size: 2rem;
+    font-weight: 500;
+    margin: 0;
+  }
+  p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin: 5px 0 0 0;
+  }
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+}
+
+.library-card {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  padding: 0; /* Override default glass-box padding to allow flush images */
+  overflow: hidden;
+
+  .card-image {
+    width: 100%;
+    height: 160px;
+    background: rgba(0, 0, 0, 0.5);
+    position: relative;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .fallback-img {
+      display: none;
+      width: 100%;
+      height: 100%;
+      justify-content: center;
+      align-items: center;
+      color: var(--gold-primary);
+      font-size: 2rem;
+    }
+  }
+
+  .card-body {
+    padding: 20px;
+    flex-grow: 1;
+
+    .badge {
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--gold-primary);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    h3 {
+      margin: 0 0 8px 0;
+      font-size: 1.1rem;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    p {
+      font-size: 0.85rem;
+      line-height: 1.4;
+      margin: 0;
+    }
+  }
+
+  .card-footer {
+    padding: 0 20px 20px 20px;
+
+    .w-100 {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .library-card {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 768px) {
+  .library-card {
+    grid-column: span 12;
+  }
+}

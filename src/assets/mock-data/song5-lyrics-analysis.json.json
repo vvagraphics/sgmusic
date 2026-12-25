@@ -1,0 +1,40 @@
+{
+  "summary": "The lyrics express a feeling of uncertainty and darkness, and wanting to escape through music. There is a sense of frustration and a desire for more than what is currently experienced.",
+  "explicit": "No",
+  "language": "English",
+  "keywords": [],
+  "moods": [
+    {
+      "dark": 70
+    },
+    {
+      "uncertain": 60
+    },
+    {
+      "frustrated": 50
+    },
+    {
+      "yearning": 40
+    },
+    {
+      "happy": 30
+    }
+  ],
+  "themes": [
+    {
+      "music": 80
+    },
+    {
+      "escape": 70
+    },
+    {
+      "dream": 60
+    },
+    {
+      "disillusionment": 50
+    },
+    {
+      "yearning": 40
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+<div class="cart-wrapper">
+    <div class="cart-container">
+        <h2 class="h2-cinzel">Your Cart</h2>
+
+        <div *ngIf="cartItems.length === 0" class="empty-state card-container">
+            <p>Your cart is beautifully empty.</p>
+            <button class="btn-primary" routerLink="/store">Return to Store</button>
+        </div>
+
+        <div *ngIf="cartItems.length > 0" class="cart-content">
+            <div class="cart-items card-container">
+                <div *ngFor="let item of cartItems" class="cart-item">
+                    <div class="product-image">
+                        <img [src]="item.product.imageUrl || 'assets/placeholder.jpg'" [alt]="item.product.name" />
+                    </div>
+                    <div class="product-details">
+                        <h3 class="product-name">{{ item.product.name }}</h3>
+                        <p class="product-price">{{ item.product.price | currency }}</p>
+                    </div>
+                    <div class="product-quantity">
+                        <button class="qty-btn" (click)="updateItemQuantity(item.product, item.quantity - 1)">-</button>
+                        <span>{{ item.quantity }}</span>
+                        <button class="qty-btn" (click)="updateItemQuantity(item.product, item.quantity + 1)">+</button>
+                    </div>
+                    <button class="btn-secondary remove-btn" (click)="removeItem(item.product)">Remove</button>
+                </div>
+            </div>
+
+            <div class="cart-summary card-container">
+                <h3 class="h3-cinzel">Order Summary</h3>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>{{ getTotalPrice() | currency }}</span>
+                </div>
+                <div class="divider"></div>
+                <h3 class="h3-cinzel total-row">Total: {{ getTotalPrice() | currency }}</h3>
+
+                <div class="checkout-actions">
+                    <ng-container *ngIf="authService.isLoggedIn; else guestPrompt">
+                        <button class="btn-primary full-width" (click)="goToCheckout()">Proceed to Checkout</button>
+                    </ng-container>
+
+                    <ng-template #guestPrompt>
+                        <div class="guest-auth-section">
+                            <p class="reward-text">Sign in to earn rewards, or proceed securely as a guest.</p>
+                            <button class="btn-secondary full-width" (click)="router.navigate(['/sign-in'])">Sign In /
+                                Register</button>
+                            <p class="or-divider">- OR -</p>
+                            <button class="btn-primary full-width" (click)="continueAsGuest()">Checkout as
+                                Guest</button>
+                        </div>
+                    </ng-template>
+                </div>
+                <button class="clear-cart-link" (click)="clearCart()">Clear Cart</button>
+            </div>
+        </div>
+
+        <div class="recommendations-section" *ngIf="cartItems.length > 0">
+            <h3 class="h2-cinzel">Complete Your Experience</h3>
+            <p class="subtitle">Curated additions for your selection.</p>
+            <div class="recommendation-grid">
+                <div class="card-container rec-card" *ngFor="let rec of recommendedProducts">
+                    <h4>{{ rec.name }}</h4>
+                    <p class="gold-text">{{ rec.price | currency }}</p>
+                    <button class="btn-secondary small-btn" (click)="addToCart(rec)">Add to Order</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,141 @@
+/* Add to styles.scss */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap");
+
+:root {
+  :root {
+    /* These are your fallback default colors if no theme is applied */
+    --primary-theme: #121212; /* Your dark obsidian background */
+    --text-theme: #d4af37; /* Your gold accent color */
+  }
+  --gold-primary: #d4af37;
+  --gold-gradient: linear-gradient(
+    135deg,
+    #8a642a 0%,
+    #d4af37 50%,
+    #f3e5ab 100%
+  );
+  --obsidian: #050505;
+  --ivory: #f5f5f0;
+}
+
+.auth-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: radial-gradient(
+    circle at center,
+    #1a1a1a 0%,
+    var(--obsidian) 100%
+  );
+  font-family: "Playfair Display", serif;
+}
+
+.auth-card {
+  background: rgba(10, 10, 10, 0.95);
+  padding: 50px 40px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  width: 100%;
+  max-width: 420px; // Prevents the "spread"
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9);
+  text-align: center;
+
+  h3 {
+    font-family: "Cinzel", serif;
+    color: var(--gold-primary);
+    letter-spacing: 4px;
+    margin-bottom: 5px;
+  }
+
+  .subtitle {
+    color: var(--ivory);
+    font-style: italic;
+    font-size: 0.9rem;
+    margin-bottom: 35px;
+    opacity: 0.7;
+  }
+}
+
+.form-control {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #333;
+  color: var(--ivory);
+  padding: 12px 0;
+  margin-bottom: 25px;
+  font-size: 1rem;
+  transition: border-color 0.4s;
+
+  &:focus {
+    outline: none;
+    border-bottom: 1px solid var(--gold-primary);
+  }
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 15px;
+  background: var(--gold-gradient);
+  border: none;
+  color: #000;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+  }
+}
+
+.divider {
+  margin: 30px 0;
+  border-top: 1px solid #222;
+  position: relative;
+  span {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0a0a0a;
+    padding: 0 15px;
+    color: #555;
+    font-size: 0.8rem;
+  }
+}
+
+.btn-google {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  border: 1px solid #333;
+  color: var(--ivory);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+
+  img {
+    width: 18px;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+}
+
+.auth-links a {
+  color: var(--gold-primary);
+  text-decoration: none;
+  cursor: pointer;
+  &:hover {
+    text-decoration: underline;
+  }
+}

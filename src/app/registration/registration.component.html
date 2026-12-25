@@ -1,0 +1,51 @@
+<div class="hall-container">
+    <div class="hall-content">
+        <div class="auth-card-wrapper">
+            <section class="hall-card">
+                <header class="hall-header">
+                    <span class="category-tag">Patron Registry</span>
+                    <h1 class="hall-title">Enrollment</h1>
+                    <div class="gold-accent-line"></div>
+                </header>
+
+                <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+                    <div class="form-group">
+                        <input class="reson-input" formControlName="fullName" placeholder="Full Name" type="text">
+                    </div>
+
+                    <div class="form-group">
+                        <input class="reson-input" formControlName="email" placeholder="Email Address" type="email">
+                    </div>
+
+                    <div class="form-group">
+                        <input class="reson-input" formControlName="password" placeholder="Password" type="password">
+                    </div>
+
+                    <div class="form-group">
+                        <input class="reson-input" formControlName="confirmPassword" placeholder="Confirm Password"
+                            type="password">
+                        <div class="error-text"
+                            *ngIf="registerForm.hasError('mismatch') && registerForm.get('confirmPassword')?.touched">
+                            The credentials do not align.
+                        </div>
+                    </div>
+
+                    <div class="newsletter-group">
+                        <label class="autoplay-label">
+                            <input type="checkbox" formControlName="subscribeToNewsletter">
+                            Subscribe to RESON Grand Hall chronicles
+                        </label>
+                    </div>
+
+                    <button class="gold-action-btn" type="submit" [disabled]="registerForm.invalid">
+                        Complete Registry
+                    </button>
+                </form>
+
+                <div class="auth-links">
+                    <p>Already a patron? <a routerLink="/sign-in" class="gold-link">Return to Entrance</a></p>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>

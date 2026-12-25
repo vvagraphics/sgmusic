@@ -1,0 +1,81 @@
+<div class="checkout-wrapper">
+    <div class="checkout-container">
+        <h2 class="h2-cinzel">Secure Checkout</h2>
+
+        <div *ngIf="orderPlaced" class="success-message">
+            Your order has been placed successfully! Check your email for the receipt.
+        </div>
+
+        <form [formGroup]="checkoutForm" (ngSubmit)="onSubmit()" *ngIf="!orderPlaced">
+
+            <div class="auth-prompt card-container" *ngIf="!authService.isLoggedIn && !isGuestSessionActive">
+                <p><strong>Wait!</strong> You are checking out as an unregistered user.</p>
+                <p>Sign in or create an account to earn Tokens and Rewards on this purchase!</p>
+                <button type="button" class="btn-primary" (click)="router.navigate(['/sign-in'])">Sign In / Sign
+                    Up</button>
+                <div class="divider"></div>
+                <p class="guest-text">Or proceed securely as a guest:</p>
+                <button type="button" class="btn-secondary" (click)="startGuestCheckout()">Continue as Guest</button>
+            </div>
+
+            <div class="checkout-steps" *ngIf="authService.isLoggedIn || isGuestSessionActive">
+                <h3 class="h3-cinzel">1. Contact Information</h3>
+                <div class="form-group">
+                    <input type="email" id="email" formControlName="email" placeholder="Email Address"
+                        class="elegant-input">
+                    <div *ngIf="checkoutForm.get('email')?.touched && checkoutForm.get('email')?.invalid"
+                        class="error-text">
+                        Please enter a valid email address.
+                    </div>
+                </div>
+
+                <h3 class="h3-cinzel">2. Delivery Address</h3>
+                <p class="subtitle" style="margin-bottom: 15px;">
+                    Required for physical instruments and merchandise.
+                </p>
+                <div id="address-element" class="stripe-container"></div>
+
+                <h3 class="h3-cinzel">3. Order Summary & Discounts</h3>
+                <div class="summary-box card-container">
+                    <div *for="let item of cartService.getItems()" class="review-item">
+                        <span>{{ item.product.name }} (x{{ item.quantity }})</span>
+                        <span>{{ (item.product.price || 0) * item.quantity | currency }}</span>
+                    </div>
+
+                    <div class="coupon-section">
+                        <input type="text" formControlName="couponCode" placeholder="Promo Code" class="elegant-input">
+                        <button type="button" class="btn-secondary" (click)="applyCoupon()">Apply</button>
+                    </div>
+
+                    <div class="totals-breakdown">
+                        <p>Subtotal: {{ getSubtotal() | currency }}</p>
+                        <p *ngIf="discountAmount > 0" class="gold-text">Discount: -{{ discountAmount | currency }}</p>
+                        <p>Estimated Tax (7%): {{ getEstimatedTax() | currency }}</p>
+                    </div>
+
+                    <div class="total-section">
+                        <strong>Total: {{ getFinalTotal() | currency }}</strong>
+                    </div>
+                </div>
+
+                <h3 class="h3-cinzel">4. Payment</h3>
+                <div class="payment-selection">
+                    <div *ngIf="isStripeLoading" class="stripe-loading-text"
+                        style="color: #d4af37; font-style: italic; margin: 20px 0;">
+                        Initializing secure payment gateway...
+                    </div>
+
+                    <div id="payment-element" class="stripe-container"
+                        [style.display]="isStripeLoading ? 'none' : 'block'"></div>
+                    <div id="payment-message" class="error-text" *ngIf="paymentError">{{ paymentError }}</div>
+
+                    <button type="submit"
+                        [disabled]="checkoutForm.invalid || isProcessing || !elements || isStripeLoading"
+                        class="btn-primary place-order-btn">
+                        {{ isProcessing ? 'Processing Transaction...' : 'Complete Order' }}
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

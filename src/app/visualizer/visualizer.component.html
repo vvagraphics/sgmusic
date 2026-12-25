@@ -1,0 +1,9 @@
+<div class="visualizer-overlay" [style.display]="isVisible ? 'flex' : 'none'">
+    <div class="visualizer-action-bar">
+        <span class="preset-name-display">{{ currentPresetName }}</span>
+        <button class="vis-control-btn skip-btn" (click)="nextPreset()">Next Visual (Spacebar)</button>
+        <button class="vis-control-btn close-btn" (click)="closeVisualizer()">Close Visualizer</button>
+    </div>
+
+    <canvas #canvas class="butterchurn-canvas"></canvas>
+</div>

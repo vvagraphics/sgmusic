@@ -1,0 +1,59 @@
+<div class="hall-container">
+    <section class="hall-hero small-hero">
+        <div class="hall-content">
+            <header class="hall-header">
+                <span class="category-tag">Instruction</span>
+                <h1 class="hall-title">Promote Your Expertise</h1>
+                <div class="gold-accent-line"></div>
+                <p class="hero-subtitle">Transform your musical journey into a legacy by teaching others.</p>
+            </header>
+        </div>
+    </section>
+
+    <section class="hall-section hall-theme-obsidian">
+        <div class="hall-content">
+            <div class="benefit-grid">
+                <div class="benefit-item" *ngFor="let benefit of instructorBenefits">
+                    <mat-icon class="gold-icon">{{ benefit.icon }}</mat-icon>
+                    <h3 class="benefit-title">{{ benefit.title }}</h3>
+                    <p>{{ benefit.description }}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="hall-section">
+        <div class="hall-content">
+            <header class="hall-header">
+                <span class="category-tag">Live Lessons</span>
+                <h2 class="hall-title">Active Masterclasses</h2>
+            </header>
+
+            <div class="symmetrical-card-grid">
+                <mat-card class="hall-card" *ngFor="let lesson of lessons">
+                    <div class="image-wrapper">
+                        <img [src]="lesson.image" [alt]="lesson.title" class="grayscale-focus" />
+                    </div>
+                    <div class="hall-card-text">
+                        <span class="action-hint">Instructor: {{ lesson.instructor }}</span>
+                        <h3 class="item-title">{{ lesson.title }}</h3>
+                        <p class="item-description">{{ lesson.description }}</p>
+                        <div class="card-footer">
+                            <a [href]="" class="learn-more-btn">Book Lesson</a>
+                        </div>
+                    </div>
+                </mat-card>
+            </div>
+        </div>
+    </section>
+
+    <section class="hall-section cta-section">
+        <div class="hall-content">
+            <div class="cta-box">
+                <h2>Ready to reach more students?</h2>
+                <p>Join our faculty of world-class musicians and start promoting your own curriculum.</p>
+                <button class="gold-action-btn">Apply as Instructor</button>
+            </div>
+        </div>
+    </section>
+</div>

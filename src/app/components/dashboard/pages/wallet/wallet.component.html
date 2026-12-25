@@ -1,0 +1,84 @@
+<div class="wallet-view animate-fade-in">
+  <header class="section-header">
+    <h2 class="serif-font">Financial <span class="gold-text">Pulse</span></h2>
+    <p>Executive overview of your earnings and platform distributions.</p>
+  </header>
+
+  <div class="wallet-grid">
+
+    <div class="glass-box balance-card">
+      <div class="box-icon"><i class="fas fa-vault"></i></div>
+      <p class="label">Available for Payout</p>
+      <h1 class="massive-number">$4,850.75</h1>
+      <div class="card-actions">
+        <button class="btn-solid-gold">Instant Transfer</button>
+        <p class="sub-label">Next scheduled: June 1st</p>
+      </div>
+    </div>
+
+    <div class="glass-box math-box">
+      <div class="box-header">
+        <h3>Payout Transparency</h3>
+        <span class="badge">Platform Algorithm</span>
+      </div>
+      <div class="formula-display">
+        <code>P = ((S + L) × (1 - c)) - f</code>
+      </div>
+      <div class="math-details">
+        <div class="math-row">
+          <span>Gross Revenue (S + L)</span>
+          <span>$550.00</span>
+        </div>
+        <div class="math-row">
+          <span>Platform Commission (10%)</span>
+          <span class="text-danger">-$55.00</span>
+        </div>
+        <div class="math-row">
+          <span>Processing Fee (Fixed)</span>
+          <span class="text-danger">-$0.30</span>
+        </div>
+        <div class="math-row total-row">
+          <strong>Your Net Payout (P)</strong>
+          <strong class="gold-text">{{ calculateNet() | currency }}</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-box ledger-box">
+      <div class="box-header">
+        <h3>Recent Activity</h3>
+        <a class="link-gold">Export CSV</a>
+      </div>
+      <div class="table-responsive">
+        <table class="elegant-table">
+          <thead>
+            <tr>
+              <th>Source / Item</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th class="text-right">Net Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let t of transactions">
+              <td>
+                <div class="item-cell">
+                  <span class="type-tag">{{ t.type }}</span>
+                  <span class="item-name">{{ t.item }}</span>
+                </div>
+              </td>
+              <td class="text-muted">{{ t.date }}</td>
+              <td><span class="status-pill" [ngClass]="t.status.toLowerCase()">{{ t.status }}</span></td>
+              <td class="text-right" [class.text-danger]="t.amount < 0">
+                <strong [class.gold-text]="t.amount > 0">
+                  {{ t.amount > 0 ? '+' : '' }}{{ t.amount | currency }}
+                </strong>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>

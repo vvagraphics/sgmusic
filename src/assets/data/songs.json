@@ -1,0 +1,218 @@
+[
+  {
+    "title": "Sunset Groove",
+    "artist": "Jazzy Lion",
+    "album": " Island Breeze",
+    "albumArt": "https://vvagraphics.com/music/dancehall/Crown-on-the-Dance-floor.jpg",
+    "audioSrc": "https://vvagraphics.com/music/dancehall/Crown-on-the-Dance-floor.mp3",
+    "genre": "Dancehall",
+    "isHiRes": true,
+    "file": "https://vvagraphics.com/music/dancehall/Crown-on-the-Dance-floor.mp3",
+    "analysisFile": "assets/mock-data/song1.json",
+    "tags": [
+      "Dancehall",
+      "Tropical",
+      "Heavy Bass",
+      "Male Patois",
+      "Afro-Dancehall"
+    ]
+  },
+  {
+    "title": "Intergalactic Ride",
+    "artist": "Lil' Zephyr",
+    "album": " Beyond the City Lights",
+    "albumArt": "https://vvagraphics.com/music/hiphop/Intergalactic-Ride.jpg",
+    "audioSrc": "https://vvagraphics.com/music/hiphop/Intergalactic-Ride.mp3",
+    "genre": "HipHop",
+    "isHiRes": false,
+    "file": "https://vvagraphics.com/music/hiphop/Intergalactic-Ride.mp3",
+    "analysisFile": "assets/mock-data/song2.json",
+    "tags": [
+      "808 Slides",
+      "Futuristic",
+      "High Tech",
+      "Melodic Rap",
+      "Atmospheric"
+    ]
+  },
+  {
+    "title": "Throne of Words",
+    "artist": "DJ Spinzone",
+    "album": "Party Frenzy",
+    "albumArt": "https://vvagraphics.com/music/mixtape/Throne-of-Words.jpg",
+    "audioSrc": "https://vvagraphics.com/music/mixtape/Throne-of-Words.mp3",
+    "genre": "Mixtape",
+    "isHiRes": true,
+    "file": "https://vvagraphics.com/music/mixtape/Throne-of-Words.mp3",
+    "analysisFile": "assets/mock-data/song3.json",
+    "tags": [
+      "Hip-hop fusion",
+      "Scratches",
+      "Urban Vibe",
+      "Gritty",
+      "Male Lead Vocals"
+    ]
+  },
+  {
+    "title": "Tears of Salvation",
+    "artist": "Crimson Thunder",
+    "album": "Electric Rebellion",
+    "albumArt": "https://vvagraphics.com/music/rock/Tears-of-Salvation-Instrumental.jpg",
+    "audioSrc": "https://vvagraphics.com/music/rock/Tears-of-Salvation-Instrumental.mp3",
+    "genre": "Rock",
+    "isHiRes": false,
+    "file": "https://vvagraphics.com/music/rock/Tears-of-Salvation-Instrumental.mp3",
+    "analysisFile": "assets/mock-data/song4.json",
+    "tags": [
+      "Hard Rock",
+      "Distorted Guitars",
+      "Aggressive",
+      "Dramatic",
+      "Overdriven Guitar"
+    ]
+  },
+  {
+    "title": "ES_Might as Well RocknRoll",
+    "artist": "TAGE",
+    "album": "Might as Well RocknRoll",
+    "albumArt": "https://vvagraphics.com/music/rock/ES_Might-as-Well-RocknRoll-TAGE.jpg",
+    "audioSrc": "https://vvagraphics.com/music/rock/ES_Might-as-Well-RocknRoll-TAGE.mp3",
+    "genre": "Rock",
+    "isHiRes": false,
+    "file": "https://vvagraphics.com/music/rock/ES_Might-as-Well-RocknRoll-TAGE.mp3",
+    "analysisFile": "assets/mock-data/song5.json",
+    "tags": [
+      "Nu-Metal Revival",
+      "High Energy",
+      "Shredding Electric Guitar",
+      "Anthemic",
+      "Powerful Male Vocals"
+    ]
+  },
+  {
+    "title": "ES_Bo's Lullaby",
+    "artist": "John B. Lund",
+    "album": "Bo's Lullaby",
+    "albumArt": "https://vvagraphics.com/music/asmr/ES_Bo's-Lullaby-John-B-Lund.jpg",
+    "audioSrc": "https://vvagraphics.com/music/asmr/ES_Bo's-Lullaby-John-B-Lund.mp3",
+    "genre": "ASMR",
+    "isHiRes": true,
+    "file": "https://vvagraphics.com/music/asmr/ES_Bo's-Lullaby-John-B-Lund.mp3",
+    "analysisFile": "assets/mock-data/song6.json",
+    "tags": [
+      "Ambient",
+      "Tranquil",
+      "Ethereal",
+      "New Age Piano",
+      "Crystalline Mix"
+    ]
+  },
+  {
+    "title": "ES_Right Now",
+    "artist": "John B. Lund",
+    "album": "Bo's Lullaby",
+    "albumArt": "https://vvagraphics.com/music/country/ESRightNowCallOnMe-Thyra.jpg",
+    "audioSrc": "https://vvagraphics.com/music/country/ESRightNowCallOnMe-Thyra.mp3",
+    "genre": "Country",
+    "isHiRes": false,
+    "file": "https://vvagraphics.com/music/country/ESRightNowCallOnMe-Thyra.mp3",
+    "analysisFile": "assets/mock-data/song7.json",
+    "tags": [
+      "Acoustic Guitar",
+      "Sentimental",
+      "Female Soulful Vocals",
+      "Polished Production",
+      "Heartbeat Rhythm"
+    ]
+  },
+  {
+    "title": "ES_Don't Play Me",
+    "artist": "Filthy The Kid",
+    "album": "Don't Play Me",
+    "albumArt": "https://vvagraphics.com/music/korean/ESDontPlayMeFilthyTheKid.jpg",
+    "audioSrc": "https://vvagraphics.com/music/korean/ESDontPlayMeFilthyTheKid.mp3",
+    "genre": "Korean",
+    "isHiRes": true,
+    "file": "https://vvagraphics.com/music/korean/ESDontPlayMeFilthyTheKid.mp3",
+    "analysisFile": "assets/mock-data/song8.json",
+    "tags": [
+      "K-R&B",
+      "High-pitched Female Korean",
+      "Trapsoul",
+      "808 Slides",
+      "Seductive"
+    ]
+  },
+  {
+    "title": "ES_Ana",
+    "artist": "Feras Charestan",
+    "album": "Ana",
+    "albumArt": "https://vvagraphics.com/music/middle east/ESAnaFerasCharestan.jpg",
+    "audioSrc": "https://vvagraphics.com/music/middle east/ESAnaFerasCharestan.mp3",
+    "genre": "MiddleEast",
+    "isHiRes": false,
+    "file": "https://vvagraphics.com/music/middle east/ESAnaFerasCharestan.mp3",
+    "analysisFile": "assets/mock-data/song9.json",
+    "tags": [
+      "Phrygian Oud",
+      "Mysterious",
+      "Global Fusion",
+      "Cinematic",
+      "Traditional"
+    ]
+  },
+  {
+    "title": "ES_Hokkaido",
+    "artist": "Saira Ridley",
+    "album": "Hokkaido",
+    "albumArt": "https://vvagraphics.com/music/east/ESHokkaidoSairaRidley.jpg",
+    "audioSrc": "https://vvagraphics.com/music/east/ESHokkaidoSairaRidley.mp3",
+    "genre": "East",
+    "isHiRes": true,
+    "file": "https://vvagraphics.com/music/east/ESHokkaidoSairaRidley.mp3",
+    "analysisFile": "assets/mock-data/song10.json",
+    "tags": [
+      "Koto",
+      "Ancient Chinese Wuxia",
+      "Ethereal",
+      "Shamisen",
+      "Atmospheric"
+    ]
+  },
+  {
+    "title": "ES_Sunday Morning Sermon",
+    "artist": "Duke Herrington",
+    "album": "Sunday Morning Sermon",
+    "albumArt": "https://vvagraphics.com/music/gospel/ESSundayMorningSermonDukeHerrington.jpg",
+    "audioSrc": "https://vvagraphics.com/music/gospel/ESSundayMorningSermonDukeHerrington.mp3",
+    "genre": "Gospel",
+    "isHiRes": false,
+    "file": "https://vvagraphics.com/music/gospel/ESSundayMorningSermonDukeHerrington.mp3",
+    "analysisFile": "assets/mock-data/song11.json",
+    "tags": [
+      "Soulful Accordion",
+      "Emotional",
+      "Male Lead Vocals",
+      "Grand Piano",
+      "Cinematic Choir"
+    ]
+  },
+  {
+    "title": "ES_Modest",
+    "artist": "Katori Walker",
+    "album": "Modest",
+    "albumArt": "https://vvagraphics.com/music/rnb/ESModestKatoriWalker.jpg",
+    "audioSrc": "https://vvagraphics.com/music/rnb/ESModestKatoriWalker.mp3",
+    "genre": "RnB",
+    "isHiRes": false,
+    "file": "https://vvagraphics.com/music/rnb/ESModestKatoriWalker.mp3",
+    "analysisFile": "assets/mock-data/song12.json",
+    "tags": [
+      "Contemporary R&B",
+      "Smooth Melodic Rap",
+      "Liquid Textures",
+      "Introspective",
+      "Polished Production"
+    ]
+  }
+]

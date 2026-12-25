@@ -1,0 +1,78 @@
+<section class="events-section">
+  <div class="hall-content">
+
+    <header class="section-header">
+      <span class="category-tag">LIVE ACOUSTICS</span>
+      <h1 class="hall-title">The Curator's Itinerary</h1>
+      <div class="gold-accent-line"></div>
+    </header>
+
+    <div class="location-control-bar">
+      <div class="input-wrapper">
+        <span class="icon-pin">&#10230;</span>
+        <input type="text" class="reson-location-input" placeholder="Enter City and press Enter..."
+          [value]="userLocation" (input)="onInputChange($event)" (keyup.enter)="onLocationSearch()">
+      </div>
+      <span class="divider">OR</span>
+      <button class="reson-btn-gold" (click)="detectLocation()" [disabled]="isSearching">
+        {{ isSearching ? 'Synchronizing...' : 'Detect Local Repertoire' }}
+      </button>
+    </div>
+
+    <div class="loading-state" *ngIf="isSearching">
+      <div class="spinner"></div>
+      <p>{{ userLocation }}</p>
+    </div>
+
+    <div class="local-filter-bar" *ngIf="!isSearching && events.length > 0">
+      <div class="filter-input-group">
+        <input type="text" class="reson-filter-input" placeholder="Search current list..."
+          (input)="applyClientFilter($event)">
+      </div>
+      <span class="result-count">{{ filteredEvents.length }} Performances Found</span>
+    </div>
+
+    <div class="itinerary-ledger" *ngIf="!isSearching && events.length > 0">
+      <div class="ledger-header">
+        <div class="col-thumb">Identity</div>
+        <div class="col-date">Date & Time</div>
+        <div class="col-event">Performance & Venue</div>
+        <div class="col-genre">Curation</div>
+        <div class="col-action">Access</div>
+      </div>
+
+      <a [href]="event.ticketLink" target="_blank" class="ledger-row" *ngFor="let event of filteredEvents">
+        <div class="col-thumb">
+          <img [src]="event.image" [alt]="event.title" class="event-thumbnail">
+        </div>
+
+        <div class="col-date">
+          <span class="day">{{ event.localDate | date:'dd' }}</span>
+          <div class="date-stacked">
+            <span class="month">{{ event.localDate | date:'MMM yyyy' }}</span>
+            <span class="time">{{ event.localTime }}</span>
+          </div>
+        </div>
+
+        <div class="col-event">
+          <h3 class="event-title">{{ event.title }}</h3>
+          <span class="event-venue">{{ event.venueName }} — {{ event.cityState }}</span>
+        </div>
+
+        <div class="col-genre">
+          <span class="genre-tag">{{ event.genre }}</span>
+        </div>
+
+        <div class="col-action">
+          <span class="price-data" *ngIf="event.priceRange !== 'Prices Vary'">{{ event.priceRange }}</span>
+          <span class="hover-action">Acquire &rarr;</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="empty-state" *ngIf="events.length === 0 && !isSearching && hasSearched">
+      <p>No acoustic events scheduled for this region.</p>
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,40 @@
+{
+  "summary": "The lyrics feature a bold and confident message from the viewpoint of a South Korean rapper who criticizes recent trends in rap music. The lyrics primarily focus on the artist 's ambition, determination, and dedication to success, emphasizing hard work and perseverance in the face of adversity. Some explicit language and sexual references are present in the lyrics.",
+  "explicit": "No",
+  "language": "English",
+  "keywords": ["action", "urgency", "intensity", "change", "restlessness"],
+  "moods": [
+    {
+      "Confident ": 80
+    },
+    {
+      "Motivated ": 70
+    },
+    {
+      "Defiant ": 60
+    },
+    {
+      "Ambitious ": 50
+    },
+    {
+      "Decisive ": 40
+    }
+  ],
+  "themes": [
+    {
+      "Criticism of rap music": 70
+    },
+    {
+      "freedom": 60
+    },
+    {
+      "Ambition and perseverance": 50
+    },
+    {
+      " Success and dedication": 30
+    },
+    {
+      " Explicit language": 20
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+<nav class="nav-menu">
+    <a routerLink="/dashboard" [routerLinkActiveOptions]="{exact: true}" routerLinkActive="active" class="nav-link">
+        <i class="fas fa-th-large"></i> Overview
+    </a>
+    <a routerLink="/dashboard/repertoire" routerLinkActive="active" class="nav-link">
+        <i class="fas fa-music"></i> My Repertoire
+    </a>
+
+    <ng-container *ngIf="authService.userRole === 'CREATOR' || authService.userRole === 'ADMIN'">
+        <div class="sidebar-divider"></div>
+        <p class="sidebar-label">Creator Studio</p>
+
+        <a routerLink="/dashboard/wallet" routerLinkActive="active" class="nav-link">
+            <i class="fas fa-wallet"></i> Wallet & Payouts
+        </a>
+        <a routerLink="/dashboard/store-manager" routerLinkActive="active" class="nav-link">
+            <i class="fas fa-box"></i> Manage Store
+        </a>
+    </ng-container>
+</nav>

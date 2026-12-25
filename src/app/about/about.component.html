@@ -1,0 +1,46 @@
+<div class="hall-container">
+    <div class="hall-content">
+        <header class="hall-header">
+            <span class="category-tag">The Agency</span>
+            <h1 class="hall-title">About RESON</h1>
+            <div class="gold-accent-line" aria-hidden="true"></div>
+        </header>
+
+        <div class="dossier-layout">
+            <nav class="dossier-nav" role="tablist" aria-label="About RESON Sections">
+                <button *ngFor="let section of aboutSections; let i = index" class="nav-tab" role="tab"
+                    [id]="'tab-' + i" [class.active]="selectedSectionIndex === i"
+                    [attr.aria-selected]="selectedSectionIndex === i" [attr.aria-controls]="'panel-' + i" 
+                    [attr.tabindex]="selectedSectionIndex === i ? 0 : -1" (click)="selectSection(i)"
+                    (keydown)="handleKeyDown($event, i)">
+                    <span class="tab-number" aria-hidden="true">0{{ i + 1 }}</span>
+                    <span class="sr-only">Section {{ i + 1 }}: </span>
+                    {{ section.title }}
+                </button>
+            </nav>
+
+            <main class="dossier-content" role="tabpanel" [id]="'panel-' + selectedSectionIndex"
+                [attr.aria-labelledby]="'tab-' + selectedSectionIndex" tabindex="0">
+                <div class="image-wrapper">
+                    <img [src]="aboutSections[selectedSectionIndex].imageSrc"
+                        [alt]="aboutSections[selectedSectionIndex].altText" class="grayscale-focus" />
+                        <span class="subtitle">{{ aboutSections[selectedSectionIndex].subtitle }}</span>
+                </div>
+
+                <div class="text-content">
+                    
+                    <h2 class="section-title">{{ aboutSections[selectedSectionIndex].title }}</h2>
+
+                    <p *ngFor="let paragraph of aboutSections[selectedSectionIndex].content">
+                        {{ paragraph }}
+                    </p>
+
+                    <button *ngIf="selectedSectionIndex === 2" class="gold-action-btn" (click)="openContactForm()">
+                        Submit Inquiry
+                        <span class="sr-only"> (opens in a new tab)</span>
+                    </button>
+                </div>
+            </main>
+        </div>
+    </div>
+</div>

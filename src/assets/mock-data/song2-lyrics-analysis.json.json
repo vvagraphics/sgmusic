@@ -1,0 +1,40 @@
+{
+  "summary": "The lyrics express the artist's success, confidence, and growth while navigating fame and relationships. With references to material possessions, loyalty, and personal development, the message encourages perseverance and self-improvement. The tone is assertive and proud with a hint of vulnerability.",
+  "explicit": "Yes",
+  "language": "English",
+  "keywords": [],
+  "moods": [
+    {
+      "confident": 75
+    },
+    {
+      "proud": 65
+    },
+    {
+      "assertive": 60
+    },
+    {
+      "vulnerable": 45
+    },
+    {
+      "hopeful": 35
+    }
+  ],
+  "themes": [
+    {
+      "success": 80
+    },
+    {
+      "love": 65
+    },
+    {
+      "personal growth": 60
+    },
+    {
+      "materialism": 45
+    },
+    {
+      "perseverance": 40
+    }
+  ]
+}

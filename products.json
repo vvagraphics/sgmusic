@@ -1,0 +1,345 @@
+[
+  {
+    "id": "prod_inst_001",
+    "name": "Classic Electric Guitar - Sunburst",
+    "description": "Solid body electric guitar perfect for beginners and pros alike. Features 3 single-coil pickups.",
+    "price": 299.99,
+    "category": "instruments",
+    "imageUrl": "https://mr3anderson.pro/images/elec-guitar-sunburst.jpg",
+    "stock": 15
+  },
+  {
+    "id": "prod_inst_002",
+    "name": "Acoustic Concert Ukulele",
+    "description": "Mahogany top ukulele with a warm, bright tone. Includes gig bag.",
+    "price": 89.99,
+    "category": "instruments",
+    "imageUrl": "https://mr3anderson.pro/images/ukulele.jpg",
+    "stock": 30
+  },
+  {
+    "id": "prod_inst_003",
+    "name": "88-Key Digital Piano",
+    "description": "Weighted action keys with built-in speakers and 12 premium voices.",
+    "price": 449.0,
+    "category": "instruments",
+    "imageUrl": "https://mr3anderson.pro/images/digital-piano.jpg",
+    "stock": 8
+  },
+  {
+    "id": "prod_inst_004",
+    "name": "Handcrafted Grand Cello",
+    "description": "A luxury acoustic cello featuring a spruce top and maple back. Perfect for orchestral performances and deep acoustic resonance.",
+    "price": 1250.0,
+    "category": "instruments",
+    "imageUrl": "https://mr3anderson.pro/images/grand-cello.jpg",
+    "stock": 4
+  },
+  {
+    "id": "prod_inst_005",
+    "name": "RESON Signature Acoustic Guitar",
+    "description": "Premium rosewood acoustic guitar delivering unparalleled pure acoustic tone. Finished with gold-leaf tuning pegs.",
+    "price": 650.0,
+    "category": "instruments",
+    "imageUrl": "https://mr3anderson.pro/images/reson-acoustic.jpg",
+    "stock": 12
+  },
+  {
+    "id": "prod_inst_006",
+    "name": "Brass Tenor Saxophone",
+    "description": "Professional grade tenor saxophone with a rich, warm timbre. Includes a hardshell case and gold-plated mouthpiece.",
+    "price": 850.0,
+    "category": "instruments",
+    "imageUrl": "https://mr3anderson.pro/images/tenor-sax.jpg",
+    "stock": 6
+  },
+  {
+    "id": "prod_acc_001",
+    "name": "Wireless MIDI Gaming Controller",
+    "description": "Compact, low-latency wireless MIDI controller. Fits right next to your gaming keyboard for quick beat-making.",
+    "price": 129.99,
+    "category": "equipment",
+    "imageUrl": "https://mr3anderson.pro/images/wireless-midi.jpg",
+    "stock": 45
+  },
+  {
+    "id": "prod_acc_002",
+    "name": "Nickel Wound Guitar Strings - Light",
+    "description": "Standard light gauge electric guitar strings. Pack of 3.",
+    "price": 14.99,
+    "category": "equipment",
+    "imageUrl": "https://mr3anderson.pro/images/guitar-strings.jpg",
+    "stock": 150
+  },
+  {
+    "id": "prod_acc_003",
+    "name": "Clip-On Guitar Tuner",
+    "description": "Chromatic tuner with bright LCD display.",
+    "price": 12.5,
+    "category": "equipment",
+    "imageUrl": "https://mr3anderson.pro/images/clip-tuner.jpg",
+    "stock": 120
+  },
+  {
+    "id": "prod_acc_004",
+    "name": "Gold-Plated Studio Condenser Microphone",
+    "description": "Large-diaphragm condenser microphone designed for capturing the pure acoustics of vocal and string performances.",
+    "price": 349.0,
+    "category": "equipment",
+    "imageUrl": "https://mr3anderson.pro/images/condenser-mic.jpg",
+    "stock": 25
+  },
+  {
+    "id": "prod_acc_005",
+    "name": "Obsidian Studio Monitors (Pair)",
+    "description": "High-fidelity active studio monitors delivering flat, true-to-life response for professional mixing and mastering.",
+    "price": 400.0,
+    "category": "equipment",
+    "imageUrl": "https://mr3anderson.pro/images/studio-monitors.jpg",
+    "stock": 18
+  },
+  {
+    "id": "prod_acc_006",
+    "name": "Solid Mahogany Music Stand",
+    "description": "A sophisticated wooden music stand fit for any classic orchestra or home studio.",
+    "price": 85.0,
+    "category": "equipment",
+    "imageUrl": "https://mr3anderson.pro/images/mahogany-stand.jpg",
+    "stock": 40
+  },
+  {
+    "id": "prod_merch_001",
+    "name": "Giant Acoustic Guitar Sleep Hug Pillow",
+    "description": "A 4-foot tall plush pillow shaped like an acoustic guitar. Perfect for resting up after a long session.",
+    "price": 45.0,
+    "category": "merch",
+    "imageUrl": "https://mr3anderson.pro/images/guitar-hug-pillow.jpg",
+    "stock": 25
+  },
+  {
+    "id": "prod_merch_002",
+    "name": "Amp Dial Coffee Mug",
+    "description": "Ceramic mug where the handle looks like a guitar neck and the side features an amp dial that goes to 11.",
+    "price": 16.99,
+    "category": "merch",
+    "imageUrl": "https://mr3anderson.pro/images/amp-mug.jpg",
+    "stock": 60
+  },
+  {
+    "id": "prod_merch_003",
+    "name": "Music Notes Sleep Mask",
+    "description": "Silk sleep mask embroidered with a treble clef and musical notes.",
+    "price": 14.0,
+    "category": "merch",
+    "imageUrl": "https://mr3anderson.pro/images/music-sleep-mask.jpg",
+    "stock": 85
+  },
+  {
+    "id": "prod_merch_004",
+    "name": "RESON Obsidian & Gold Hoodie",
+    "description": "Premium heavy-cotton hoodie in obsidian black, featuring the classic RESON crest in a gold-leaf print.",
+    "price": 55.0,
+    "category": "merch",
+    "imageUrl": "https://mr3anderson.pro/images/reson-hoodie.jpg",
+    "stock": 100
+  },
+  {
+    "id": "prod_merch_005",
+    "name": "Orchestral Conductor Baton",
+    "description": "Hand-balanced fiberglass baton with a smooth rosewood handle. An elegant gift for the modern maestro.",
+    "price": 35.0,
+    "category": "merch",
+    "imageUrl": "https://mr3anderson.pro/images/conductor-baton.jpg",
+    "stock": 30
+  },
+  {
+    "id": "prod_merch_006",
+    "name": "Audiophile Vinyl Slipmat",
+    "description": "Anti-static felt slipmat featuring a minimalist ivory and gold geometric design.",
+    "price": 18.0,
+    "category": "merch",
+    "imageUrl": "https://mr3anderson.pro/images/vinyl-slipmat.jpg",
+    "stock": 70
+  },
+  {
+    "id": "prod_merch_007",
+    "name": "Premium Leather Guitar Strap",
+    "description": "Hand-stitched leather guitar strap featuring gold hardware and a subtle embossed logo.",
+    "price": 45.0,
+    "category": "merch",
+    "imageUrl": "https://mr3anderson.pro/images/leather-strap.jpg",
+    "stock": 45
+  },
+  {
+    "id": "prod_merch_008",
+    "name": "Acoustic Resonance Coffee Blend",
+    "description": "A dark, rich roast inspired by late-night studio sessions. 12oz bag.",
+    "price": 19.99,
+    "category": "merch",
+    "imageUrl": "https://mr3anderson.pro/images/coffee-blend.jpg",
+    "stock": 60
+  },
+  {
+    "id": "prod_les_001",
+    "name": "1-Hour Virtual Guitar Lesson",
+    "description": "One-on-one virtual guitar coaching for beginners or intermediate players.",
+    "price": 40.0,
+    "category": "lessons",
+    "imageUrl": "https://mr3anderson.pro/images/virtual-guitar-lesson.jpg",
+    "stock": 999
+  },
+  {
+    "id": "prod_les_002",
+    "name": "In-Person Piano Lesson (Margate Studio)",
+    "description": "A 45-minute in-person piano session at our Margate facility. Valid for new students only.",
+    "price": 35.0,
+    "category": "lessons",
+    "imageUrl": "https://mr3anderson.pro/images/piano-lesson-inperson.jpg",
+    "stock": 20
+  },
+  {
+    "id": "prod_les_003",
+    "name": "Virtual Orchestral Arrangement Masterclass",
+    "description": "A 2-hour digital workshop analyzing classical architecture and orchestral depth in modern production.",
+    "price": 75.0,
+    "category": "lessons",
+    "imageUrl": "https://mr3anderson.pro/images/orchestral-masterclass.jpg",
+    "stock": 999
+  },
+  {
+    "id": "prod_les_004",
+    "name": "In-Person Vocal Tracking Session (Margate Studio)",
+    "description": "Work with a top-tier engineer at our Margate facility to record pristine vocal takes in a treated acoustic environment.",
+    "price": 85.0,
+    "category": "lessons",
+    "imageUrl": "https://mr3anderson.pro/images/vocal-tracking.jpg",
+    "stock": 15
+  },
+  {
+    "id": "prod_event_001",
+    "name": "Margate Keep It Green Music Festival Ticket",
+    "description": "General admission pass for the upcoming outdoor community music festival.",
+    "price": 65.0,
+    "category": "concerts",
+    "imageUrl": "https://mr3anderson.pro/images/summer-festival.jpg",
+    "stock": 150
+  },
+  {
+    "id": "prod_event_002",
+    "name": "RESON Gala Symphony Ticket (NYC)",
+    "description": "VIP access to our annual showcase of emerging prodigies and elite virtuosos at The Grand Plaza in New York.",
+    "price": 125.0,
+    "category": "concerts",
+    "imageUrl": "https://mr3anderson.pro/images/nyc-gala.jpg",
+    "stock": 50
+  },
+  {
+    "id": "prod_event_003",
+    "name": "Acoustic Sessions: Live in Margate",
+    "description": "An intimate evening of minimalist acoustic performances held at our Margate studio lounge.",
+    "price": 45.0,
+    "category": "concerts",
+    "imageUrl": "https://mr3anderson.pro/images/acoustic-sessions.jpg",
+    "stock": 75
+  },
+  {
+    "id": "prod_digi_001",
+    "name": "AI Generated Ambient Soundscapes (Vol. 1)",
+    "description": "A collection of high-quality ambient tracks generated by advanced audio AI models. Perfect for background music.",
+    "price": 4.99,
+    "category": "digital",
+    "imageUrl": "https://mr3anderson.pro/images/ai-ambient-art.jpg",
+    "audioUrl": "https://mr3anderson.pro/music/ambient-soundscape-v1.mp3",
+    "stock": 9999
+  },
+  {
+    "id": "prod_digi_002",
+    "name": "Chiptune Boss Battle Track",
+    "description": "High-energy 8-bit chiptune audio track. Great for indie game developers or energetic streams.",
+    "price": 2.99,
+    "category": "digital",
+    "imageUrl": "https://mr3anderson.pro/images/chiptune-boss.jpg",
+    "audioUrl": "https://mr3anderson.pro/music/chiptune-boss-battle.mp3",
+    "stock": 9999
+  },
+  {
+    "id": "prod_digi_003",
+    "name": "Advanced AI Synthwave Stems",
+    "description": "Separated audio stems of retro 80s synthwave tracks, composed by AI for you to remix and sample.",
+    "price": 9.99,
+    "category": "digital",
+    "imageUrl": "https://mr3anderson.pro/images/synthwave-stems.jpg",
+    "audioUrl": "https://mr3anderson.pro/music/ai-synthwave-stem-preview.mp3",
+    "stock": 9999
+  },
+  {
+    "id": "prod_digi_004",
+    "name": "Acoustic Blues Backing Track (Key of A)",
+    "description": "High-quality backing track for practicing guitar solos.",
+    "price": 1.99,
+    "category": "digital",
+    "imageUrl": "https://mr3anderson.pro/images/blues-backing.jpg",
+    "audioUrl": "https://mr3anderson.pro/music/blues-backing-A.mp3",
+    "stock": 9999
+  },
+  {
+    "id": "prod_digi_005",
+    "name": "Lo-Fi Study Beat 01",
+    "description": "Relaxing lo-fi hip hop beat.",
+    "price": 0.99,
+    "category": "digital",
+    "imageUrl": "https://mr3anderson.pro/images/lofi-art.jpg",
+    "audioUrl": "https://mr3anderson.pro/music/lofi-study-beat-01.mp3",
+    "stock": 9999
+  },
+  {
+    "id": "prod_digi_006",
+    "name": "Cinematic Strings VST Sample Pack",
+    "description": "Massive swells and dramatic staccatos recorded live by top-tier symphony players.",
+    "price": 19.99,
+    "category": "digital",
+    "imageUrl": "https://mr3anderson.pro/images/cinematic-strings.jpg",
+    "audioUrl": "https://mr3anderson.pro/music/cinematic-strings-preview.mp3",
+    "stock": 9999
+  },
+  {
+    "id": "prod_digi_007",
+    "name": "Neo-Classical Piano MIDI Files",
+    "description": "A collection of complex, emotionally gravitating MIDI piano arrangements ready for your DAW.",
+    "price": 12.99,
+    "category": "digital",
+    "imageUrl": "https://mr3anderson.pro/images/neoclassical-midi.jpg",
+    "audioUrl": "https://mr3anderson.pro/music/neoclassical-preview.mp3",
+    "stock": 9999
+  },
+  {
+    "id": "prod_digi_008",
+    "name": "Golden Hour Lo-Fi Beat 02",
+    "description": "A jazzy, mellow continuation of our popular lo-fi beat series.",
+    "price": 0.99,
+    "category": "digital",
+    "imageUrl": "https://mr3anderson.pro/images/lofi-art-2.jpg",
+    "audioUrl": "https://mr3anderson.pro/music/lofi-study-beat-02.mp3",
+    "stock": 9999
+  },
+  {
+    "id": "prod_digi_009",
+    "name": "Vintage Analog Synth Stems",
+    "description": "Warm, analog basslines and arpeggios recorded directly from classic hardware synthesizers.",
+    "price": 8.99,
+    "category": "digital",
+    "imageUrl": "https://mr3anderson.pro/images/analog-synth.jpg",
+    "audioUrl": "https://mr3anderson.pro/music/analog-synth-preview.mp3",
+    "stock": 9999
+  },
+  {
+    "id": "prod_digi_010",
+    "name": "Ambient Orchestral Drones",
+    "description": "Long, evolving drone textures created by stretching and manipulating classical orchestra samples.",
+    "price": 5.99,
+    "category": "digital",
+    "imageUrl": "https://mr3anderson.pro/images/orchestral-drones.jpg",
+    "audioUrl": "https://mr3anderson.pro/music/orchestral-drones-preview.mp3",
+    "stock": 9999
+  }
+]

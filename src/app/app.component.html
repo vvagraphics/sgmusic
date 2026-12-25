@@ -1,0 +1,101 @@
+<div class="app-layout-wrapper">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <mat-sidenav-container class="sidenav-container">
+    <mat-sidenav #drawer class="sidenav obsidian-sidenav" position="end" fixedInViewport mode="over">
+      <mat-toolbar class="sidenav-header">Menu</mat-toolbar>
+      <nav aria-label="Mobile Navigation">
+        <mat-nav-list>
+          <ng-container *ngTemplateOutlet="menuItems; context: { drawer: drawer }"></ng-container>
+        </mat-nav-list>
+      </nav>
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+      <mat-toolbar role="banner" class="custom-toolbar"
+        [ngClass]="isProductsPage ? 'sticky-toolbar' : 'floating-toolbar'" [class.solid-bg]="!isHome">
+        <div class="toolbar-content">
+
+          <button type="button" aria-label="Toggle sidenav" mat-icon-button [disableRipple]="true"
+            (click)="drawer.toggle()" [attr.aria-expanded]="drawer.opened" fxHide.gt-sm class="mobile-hamburger">
+            <mat-icon aria-hidden="true">menu</mat-icon>
+          </button>
+
+          <div class="desktop-nav-wrapper" [class.solid-bg]="!isHome" fxHide.lt-md>
+            <div class="logo">
+              <a [routerLink]="['/']" fragment="home" aria-label="Reson - Home">
+                <img src="https://mr3anderson.pro/reson_images/gld blk.svg"class="reson-logo" alt="Reson Home">
+                                    </a>
+            </div>
+
+            <nav class="nav-links" aria-label="Primary Navigation">
+              <ng-container *ngTemplateOutlet="menuItems"></ng-container>
+            </nav>
+          </div>
+        </div>
+      </mat-toolbar>
+
+      <main id="main-content" class="main-content-wrapper" [class.header-buffer]="!isHome" tabindex="-1">
+        <router-outlet></router-outlet>
+      </main>
+
+      <app-mini-player></app-mini-player>
+      <app-visualizer #visualizer></app-visualizer>
+      <app-footer></app-footer>
+
+      <button mat-fab class="back-to-top" *ngIf="showBackToTop" (click)="scrollToTop()" aria-label="Back to top">
+        <mat-icon aria-hidden="true">keyboard_arrow_up</mat-icon>
+      </button>
+
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>
+
+<ng-template #menuItems let-d="drawer">
+  <div class="nav-list-container">
+    <ng-container *ngFor="let item of navItems">
+      <div class="nav-item-wrapper" [class.has-dropdown]="item.children" (mouseenter)="openDropdown(item.name)"
+        (mouseleave)="closeDropdown()">
+
+        <a mat-list-item [routerLink]="item.route" (click)="d?.close()" routerLinkActive="active-nav-link"
+          [routerLinkActiveOptions]="{exact: item.exact}" [attr.aria-haspopup]="item.children ? 'menu' : null"
+          [attr.aria-expanded]="item.children ? (activeDropdown === item.name) : null" (focus)="openDropdown(item.name)"
+          (blur)="closeDropdownDelay()">
+          <mat-icon *ngIf="item.icon" aria-hidden="true">{{item.icon}}</mat-icon>
+          <span *ngIf="!item.icon">{{item.name}}</span>
+        </a>
+
+        <div class="dropdown-content" *ngIf="item.children" [class.show-dropdown]="activeDropdown === item.name">
+          <a mat-list-item *ngFor="let child of item.children" [routerLink]="child.route"
+            (click)="d?.close(); closeDropdown()" routerLinkActive="active-nav-link" (focus)="openDropdown(item.name)"
+            (blur)="closeDropdownDelay()">
+            {{child.name}}
+          </a>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="authService.isLoggedIn; else loginLink">
+      <div class="nav-item-wrapper" (mouseenter)="openDropdown('Profile')" (mouseleave)="closeDropdown()">
+        <a mat-list-item routerLink="/profile" (click)="d?.close()" routerLinkActive="active-nav-link"
+          aria-haspopup="menu" [attr.aria-expanded]="activeDropdown === 'Profile'" (focus)="openDropdown('Profile')"
+          (blur)="closeDropdownDelay()">Profile</a>
+        <div class="dropdown-content" [class.show-dropdown]="activeDropdown === 'Profile'">
+          <a mat-list-item routerLink="/dashboard" (click)="d?.close(); closeDropdown()"
+            routerLinkActive="active-nav-link" (focus)="openDropdown('Profile')"
+            (blur)="closeDropdownDelay()">Dashboard</a>
+        </div>
+      </div>
+      <div class="nav-item-wrapper">
+        <button mat-list-item class="logout-btn" (click)="authService.SignOut(); d?.close()">Logout</button>
+      </div>
+    </ng-container>
+
+    <ng-template #loginLink>
+      <div class="nav-item-wrapper">
+        <a mat-list-item routerLink="/sign-in" (click)="d?.close()" routerLinkActive="active-nav-link"
+          class="login-btn">Login</a>
+      </div>
+    </ng-template>
+  </div>
+</ng-template>

@@ -1,0 +1,50 @@
+<section class="repertoire-section">
+    <div class="hall-content">
+
+        <header class="section-header">
+            <span class="category-tag">THE REPERTOIRE</span>
+            <h1 class="hall-title">Curation & Legacy</h1>
+            <div class="gold-accent-line"></div>
+            <p class="section-subtitle">Discover the composers and visionaries shaping the acoustic landscape of RESON.
+            </p>
+        </header>
+
+        <div class="curation-filters">
+            <div class="filter-group">
+                <input type="text" class="reson-input" placeholder="Search the roster..." (input)="onSearch($event)">
+            </div>
+            <div class="filter-group">
+                <select class="reson-select" (change)="onGenreChange($event)">
+                    <option value="All Compositions">All Compositions</option>
+                    <option *ngFor="let genre of genres" [value]="genre">{{ genre }}</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="grand-portrait-grid">
+            <article class="portrait-card" *ngFor="let artist of filteredArtists" (click)="viewArtistDetails(artist.id)">
+        
+                <img [src]="artist.image" [alt]="artist.name" class="bloom-image">
+        
+                <div class="portrait-overlay">
+                    <div class="status-tag" [class.legacy]="artist.status === 'Reson Legacy'">
+                        {{ artist.status }}
+                    </div>
+                    <div class="overlay-content">
+                        <span class="genre-text">{{ artist.style }}</span>
+                        <h2 class="artist-name">{{ artist.name }}</h2>
+                        <div class="hover-reveal-bio">
+                            <p class="artist-bio">{{ artist.background }}</p>
+                            <span class="view-action">View Repertoire &rarr;</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="empty-state" *ngIf="filteredArtists.length === 0">
+            <p>No compositions found matching your criteria.</p>
+        </div>
+
+    </div>
+</section>

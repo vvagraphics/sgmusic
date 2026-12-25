@@ -1,0 +1,248 @@
+/* --- Executive Glass Variables --- */
+:host {
+  --glass-bg: rgba(255, 255, 255, 0.02);
+  --glass-border: rgba(212, 175, 55, 0.2);
+  --glisten: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0) 50%
+  );
+}
+
+.overview-content {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto 0 20px;
+}
+
+/* --- The Master Glass Box --- */
+.glass-box {
+  position: relative;
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 16px;
+  padding: 24px;
+  overflow: hidden;
+
+  /* The "Soundwave" Texture */
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 40px,
+    rgba(212, 175, 55, 0.03) 40px,
+    rgba(212, 175, 55, 0.03) 41px
+  );
+
+  /* The "Playhead" Glisten - A vertical beam that scans slowly */
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(212, 175, 55, 0.1),
+      rgba(255, 255, 255, 0.2),
+      rgba(212, 175, 55, 0.1),
+      transparent
+    );
+    transform: skewX(-20deg);
+    animation: playheadScan 20s infinite linear;
+    pointer-events: none;
+  }
+}
+// animation for cards
+// @keyframes playheadScan {
+//   0% {
+//     left: -100%;
+//   }
+//   100% {
+//     left: 200%;
+//   }
+// }
+
+/* --- Dashboard Grid System --- */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+}
+
+/* Section Separation logic (Desktop) */
+.stat-box {
+  grid-column: span 4;
+}
+.graph-box {
+  grid-column: span 4;
+}
+.academy-box {
+  grid-column: span 4;
+}
+.order-box {
+  grid-column: span 8;
+}
+.trending-box {
+  grid-column: span 4;
+}
+
+/* Smart Action Banner */
+.smart-action-banner {
+  grid-column: span 12;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-left: 4px solid var(--gold-primary);
+
+  .banner-icon {
+    font-size: 1.5rem;
+    color: var(--gold-primary);
+  }
+  .banner-text {
+    flex-grow: 1;
+    p {
+      margin: 5px 0 0 0;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+  }
+}
+
+/* Components Styling */
+.massive-number {
+  font-size: 3rem;
+  font-weight: 300;
+  margin: 10px 0;
+  color: var(--gold-primary);
+  letter-spacing: -1px;
+}
+
+.live-stage-content {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 15px;
+
+  .pulse-ring {
+    width: 12px;
+    height: 12px;
+    background: #ff4757;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #ff4757;
+    animation: pulse 2s infinite;
+  }
+}
+
+/* CSS Donut Chart */
+.donut-chart-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.css-donut {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--gold-primary) 0% 45%,
+    #f3d56a 45% 80%,
+    #8a7322 80% 100%
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .donut-hole {
+    width: 85px;
+    height: 85px;
+    background: #030303;
+    border-radius: 50%;
+  }
+}
+
+/* --- TABLE STYLING --- */
+.elegant-table {
+  width: 100%;
+  border-collapse: collapse;
+  td {
+    padding: 15px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+}
+
+/* --- MOBILE & PORTRAIT VIEW (768px) --- */
+@media (max-width: 768px) {
+  .overview-content {
+    padding: 15px;
+  }
+
+  .dashboard-grid {
+    gap: 16px;
+  }
+
+  /* Force all sections to stack so they aren't "on top of each other" */
+  .stat-box,
+  .graph-box,
+  .academy-box,
+  .order-box,
+  .trending-box {
+    grid-column: span 12;
+  }
+
+  .smart-action-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+
+    .btn-solid-gold {
+      width: 100%;
+      margin-top: 10px;
+    }
+  }
+
+  .massive-number {
+    font-size: 2.2rem;
+  }
+
+  .order-box {
+    overflow-x: auto; /* Prevent table from breaking the layout */
+  }
+}
+
+/* --- ANIMATIONS --- */
+@keyframes pulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(255, 71, 87, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 71, 87, 0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

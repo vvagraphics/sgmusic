@@ -1,0 +1,196 @@
+$obsidian: #050505;
+$gold-primary: #d4af37;
+$ivory: #f5f5f0;
+$graphite: #333333;
+$gold-leaf-gradient: linear-gradient(
+  135deg,
+  #8a642a 0%,
+  #d4af37 50%,
+  #f3e5ab 100%
+);
+$font-headings: "Cinzel", serif;
+$font-body: "Playfair Display", serif;
+
+// 1. Layout Foundation (The fix for overlap and background)
+.hall-container {
+  background-color: $obsidian; // The black backdrop
+  color: $ivory;
+  min-height: 100vh;
+  width: 100%;
+  padding-top: 80px; // This pushes the content below your navigation bar
+  display: flex;
+  flex-direction: column;
+}
+
+.hall-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  flex: 1; // Allows the content to grow and push footer down
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// 2. Auth Specific Card Wrapper
+.auth-card-wrapper {
+  width: 100%;
+  max-width: 500px;
+  margin-top: -40px; // Visual adjustment to feel more centered
+}
+
+// ... keep your existing .hall-card and .reson-input styles below this
+.auth-card-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.hall-card {
+  background: rgba($obsidian, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba($gold-primary, 0.15);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+  padding: 50px;
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.reson-input {
+  width: 100%;
+  background: transparent;
+  border: 1px solid rgba($gold-primary, 0.4);
+  color: $ivory;
+  padding: 15px;
+  font-family: $font-body;
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  border-radius: 0;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.3s;
+
+  &:focus {
+    border-color: $gold-primary;
+  }
+}
+
+.gold-action-btn {
+  background: $gold-leaf-gradient;
+  color: $obsidian;
+  font-family: $font-headings;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: none;
+  padding: 15px 40px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  display: block;
+  box-sizing: border-box;
+  margin-top: 10px;
+
+  &:hover:not([disabled]) {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba($gold-primary, 0.3);
+  }
+
+  &.outline {
+    background: transparent;
+    color: $gold-primary;
+    border: 1px solid $gold-primary;
+    &:hover {
+      background: rgba($gold-primary, 0.1);
+    }
+  }
+}
+
+.autoplay-label {
+  font-family: $font-headings;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  color: rgba($ivory, 0.7);
+  margin: 20px 0;
+
+  input {
+    accent-color: $gold-primary;
+  }
+}
+
+.divider {
+  margin: 30px 0;
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: rgba($gold-primary, 0.2);
+  }
+  span {
+    background: #0d0d0d;
+    padding: 0 15px;
+    position: relative;
+    color: $gold-primary;
+    font-family: $font-headings;
+    font-size: 0.8rem;
+  }
+}
+
+.btn-google-reson {
+  width: 100%;
+  background: transparent;
+  border: 1px solid rgba($ivory, 0.2);
+  color: $ivory;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: $font-body;
+  cursor: pointer;
+  margin-bottom: 15px;
+  &:hover {
+    background: rgba($ivory, 0.05);
+  }
+}
+
+.auth-links {
+  margin-top: 30px;
+  font-family: $font-body;
+  color: rgba($ivory, 0.6);
+  .gold-link {
+    color: $gold-primary;
+    text-decoration: none;
+    font-family: $font-headings;
+    cursor: pointer;
+    margin-left: 5px;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

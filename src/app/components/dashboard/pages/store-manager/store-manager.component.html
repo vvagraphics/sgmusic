@@ -1,0 +1,140 @@
+<div class="store-manager-view animate-fade-in">
+
+    <header class="section-header flex-between">
+        <div>
+            <h2 class="serif-font">Store <span class="gold-text">Manager</span></h2>
+            <p>Track your sales velocity and manage your digital & physical catalog.</p>
+        </div>
+        <button class="btn-solid-gold" (click)="addProduct()">
+            <i class="fas fa-plus"></i> New Listing
+        </button>
+    </header>
+
+    <div class="pulse-grid">
+        <div class="glass-box pulse-card">
+            <i class="fas fa-dollar-sign pulse-icon"></i>
+            <div class="pulse-data">
+                <span class="label">30-Day Revenue</span>
+                <h3>{{ metrics.totalRevenue | currency }}</h3>
+            </div>
+        </div>
+        <div class="glass-box pulse-card">
+            <i class="fas fa-music pulse-icon"></i>
+            <div class="pulse-data">
+                <span class="label">Active Listings</span>
+                <h3>{{ metrics.activeListings }}</h3>
+            </div>
+        </div>
+        <div class="glass-box pulse-card">
+            <i class="fas fa-tshirt pulse-icon"></i>
+            <div class="pulse-data">
+                <span class="label">POD Merch Synced</span>
+                <h3>{{ metrics.podSyncs }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass-box chart-container">
+        <h3 class="box-title">Sales Velocity</h3>
+        <div style="display: block; position: relative; height: 300px; width: 100%;">
+            <canvas #salesChart></canvas>
+        </div>
+    </div>
+
+    <div class="glass-box roster-container">
+        <h3 class="box-title">Product Roster</h3>
+        <table class="roster-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Type</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let prod of myProducts">
+                    <td class="prod-cell">
+                        <img [src]="prod.imageUrl" [alt]="prod.name" class="prod-thumb"
+                            onerror="this.style.display='none'">
+                        <span>{{ prod.name }}</span>
+                    </td>
+                    <td><span class="badge badge-outline">{{ prod.type }}</span></td>
+                    <td>{{ prod.price | currency }}</td>
+                    <td>
+                        <span class="status-dot"
+                            [class.active]="prod.status === 'Active' || prod.status === 'Synced'"></span>
+                        {{ prod.status }}
+                    </td>
+                    <td class="action-cell">
+                        <button class="btn-icon" title="Edit"><i class="fas fa-pen"></i></button>
+                        <button class="btn-icon" title="Pause/Hide"><i class="fas fa-eye-slash"></i></button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="modal-overlay animate-fade-in" *ngIf="isModalOpen">
+    <div class="glass-box glass-modal">
+
+        <div class="modal-header">
+            <h3 class="serif-font" *ngIf="uploadStep === 1">Select Listing <span class="gold-text">Type</span></h3>
+            <h3 class="serif-font" *ngIf="uploadStep === 2">Listing <span class="gold-text">Details</span></h3>
+            <button class="btn-icon" (click)="closeModal()"><i class="fas fa-times"></i></button>
+        </div>
+
+        <div class="modal-body step-1" *ngIf="uploadStep === 1">
+            <div class="type-card" (click)="selectProductType('digital')">
+                <i class="fas fa-cloud-upload-alt gold-text"></i>
+                <h4>Digital Asset</h4>
+                <p>Upload Masterclasses, Stems, MP3s, or MIDI files.</p>
+            </div>
+
+            <div class="type-card" (click)="selectProductType('merch')">
+                <i class="fas fa-tshirt gold-text"></i>
+                <h4>Physical Merch (POD)</h4>
+                <p>Design apparel and accessories via Print-on-Demand.</p>
+            </div>
+        </div>
+
+        <div class="modal-body step-2" *ngIf="uploadStep === 2">
+            <div class="form-group">
+                <label>Listing Title</label>
+                <input type="text" class="glass-input" placeholder="e.g., Cinematic Strings VST"
+                    [(ngModel)]="newProduct.name">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group half">
+                    <label>Price ($)</label>
+                    <input type="number" class="glass-input" placeholder="19.99" [(ngModel)]="newProduct.price">
+                </div>
+                <div class="form-group half">
+                    <label>Category</label>
+                    <select class="glass-input" [(ngModel)]="newProduct.category">
+                        <option value="digital">Digital Audio</option>
+                        <option value="lessons">Masterclass/Lesson</option>
+                        <option value="merch" *ngIf="newProduct.type === 'merch'">Apparel</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group file-upload-zone" *ngIf="newProduct.type === 'digital'">
+                <i class="fas fa-file-audio"></i>
+                <p>Drag & Drop your ZIP/MP3 file here or <span>Browse</span></p>
+                <input type="file" class="hidden-file-input" (change)="onFileSelected($event)"
+                    accept=".zip,.mp3,.wav,.pdf,.mp4">
+                <small class="gold-text" *ngIf="newProduct.file">Selected: {{ newProduct.file.name }}</small>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-outline-gold" (click)="uploadStep = 1">Back</button>
+                <button class="btn-solid-gold" (click)="submitProduct()">Create Listing</button>
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,216 @@
+// Brand Theme Variables
+$obsidian: #050505;
+$gold-primary: #d4af37;
+$ivory: #f5f5f0;
+$graphite: #1a1a1a;
+$gold-leaf-gradient: linear-gradient(
+  135deg,
+  #8a642a 0%,
+  #d4af37 50%,
+  #f3e5ab 100%
+);
+$font-headings: "Cinzel", serif;
+$font-body: "Playfair Display", serif;
+
+.hall-container {
+  padding-top: 60px;
+  background-color: $obsidian;
+  color: $ivory;
+  min-height: 100vh;
+}
+
+.hall-section {
+  padding: 80px 0;
+}
+
+.hall-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.hall-header {
+  text-align: center;
+  margin-bottom: 4rem;
+
+  .category-tag {
+    font-family: $font-headings;
+    color: $gold-primary;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .hall-title {
+    font-family: $font-headings;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin: 0;
+  }
+
+  .hero-subtitle {
+    font-family: $font-body;
+    font-style: italic;
+    opacity: 0.8;
+    margin-top: 1.5rem;
+    font-size: 1.2rem;
+  }
+}
+
+.gold-accent-line {
+  width: 80px;
+  height: 2px;
+  background: $gold-leaf-gradient;
+  margin: 1.5rem auto 0;
+}
+
+// Grid Control - Fixing the "Big Images" issue
+.symmetrical-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 40px;
+
+  .hall-card {
+    background: $graphite;
+    border-radius: 0;
+    border: 1px solid rgba($gold-primary, 0.1);
+    transition:
+      transform 0.4s ease,
+      border-color 0.4s ease;
+    cursor: pointer;
+    overflow: hidden;
+
+    // This wrapper constrains the image size
+    .image-wrapper {
+      height: 250px;
+      width: 100%;
+      overflow: hidden;
+
+      .grayscale-focus {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(100%) brightness(0.6);
+        transition:
+          transform 0.6s ease,
+          filter 0.6s ease;
+      }
+    }
+
+    .hall-card-text {
+      padding: 2rem;
+
+      .action-hint {
+        color: $gold-primary;
+        font-family: $font-headings;
+        font-size: 0.75rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      .item-title {
+        font-family: $font-headings;
+        font-size: 1.5rem;
+        margin: 15px 0;
+      }
+
+      .item-description {
+        font-family: $font-body;
+        opacity: 0.7;
+        line-height: 1.6;
+        font-size: 1rem;
+        margin-bottom: 2rem;
+      }
+    }
+
+    &:hover {
+      border-color: $gold-primary;
+      transform: translateY(-10px);
+
+      .grayscale-focus {
+        filter: grayscale(0%) brightness(1);
+        transform: scale(1.1);
+      }
+    }
+  }
+}
+
+// Benefits Section
+.benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 60px;
+  text-align: center;
+
+  .benefit-item {
+    .gold-icon {
+      font-size: 40px;
+      height: 40px;
+      width: 40px;
+      color: $gold-primary;
+      margin-bottom: 1.5rem;
+    }
+    .benefit-title {
+      font-family: $font-headings;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    p {
+      font-family: $font-body;
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+  }
+}
+
+// Buttons
+.learn-more-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border: 1px solid $gold-primary;
+  color: $gold-primary;
+  text-decoration: none;
+  font-family: $font-headings;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: $gold-leaf-gradient;
+    color: $obsidian;
+  }
+}
+
+.cta-box {
+  background: rgba($gold-primary, 0.05);
+  border: 1px dashed rgba($gold-primary, 0.3);
+  padding: 4rem;
+  text-align: center;
+
+  h2 {
+    font-family: $font-headings;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .gold-action-btn {
+    margin-top: 2rem;
+    background: $gold-leaf-gradient;
+    border: none;
+    padding: 15px 40px;
+    font-family: $font-headings;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+}

@@ -1,0 +1,112 @@
+<div class="hall-container">
+
+    <section class="hall-hero">
+        <div class="hero-video-wrapper">
+            <div class="logo mobile-hero-logo" style="display: none;">
+                <a [routerLink]="['/']" fragment="home"></a>
+            </div>
+            <video autoplay loop [muted]="true" playsinline class="hero-video">
+                <source src="https://mr3anderson.pro/reson_videos/video.mp4#t=0.001" type="video/mp4" crossorigin="anonymous"/>
+                Your browser does not support the video tag.
+            </video>
+            <div class="hero-overlay"></div>
+        </div>
+
+        <div class="hall-content hero-text-content">
+            <header class="hall-header">
+                <span class="category-tag">The Experience</span>
+                <h1 class="hall-title">The Grand Concert Hall</h1>
+                <div class="gold-accent-line"></div>
+            </header>
+        </div>
+    </section>
+
+    <section class="hall-section hall-theme-obsidian">
+        <div class="hall-content">
+            <header class="hall-header">
+                <span class="category-tag">Explore</span>
+                <h2 class="hall-title">Quick Navigation</h2>
+            </header>
+
+            <div class="symmetrical-card-grid">
+                <mat-card class="hall-card" *ngFor="let card of section1Cards" (click)="navigateTo(card.destination)"
+                    (keydown.enter)="navigateTo(card.destination)" tabindex="0" role="button"
+                    [attr.aria-label]="'Navigate to ' + card.title">
+                    <div class="image-wrapper">
+                        <img [src]="card.imageSrc" [alt]="card.altText" class="grayscale-focus" />
+                    </div>
+                    <div class="hall-card-text">
+                        <span class="action-hint">Navigate</span>
+                        <h3 class="item-title">{{ card.title }}</h3>
+                        <p class="item-description">{{ card.description }}</p>
+                    </div>
+                </mat-card>
+            </div>
+        </div>
+    </section>
+
+    <div class="gold-accent-line-separator"></div>
+
+    <section class="hall-section hall-theme-obsidian">
+        <div class="hall-content">
+            <header class="hall-header">
+                <span class="category-tag">Collection</span>
+                <h2 class="hall-title">Quick Store</h2>
+            </header>
+
+            <div class="symmetrical-card-grid">
+                <mat-card class="hall-card" *ngFor="let card of section2Cards" (click)="navigateTo(card.destination)"
+                    (keydown.enter)="navigateTo(card.destination)" tabindex="0" role="button"
+                    [attr.aria-label]="'Shop ' + card.title">
+                    <div class="image-wrapper">
+                        <img [src]="card.imageSrc" [alt]="card.altText" class="grayscale-focus" />
+                    </div>
+                    <div class="hall-card-text">
+                        <span class="action-hint" [ngStyle]="card.isLimitedDeal ? {'color': '#ff4444'} : {}">
+                            {{ card.dealTitle ? card.dealTitle : 'Shop Now' }}
+                        </span>
+                        <h3 class="item-title" [ngStyle]="card.isLimitedDeal ? {'color': '#d4af37'} : {}">
+                            {{ card.title }}
+                        </h3>
+                        <p class="item-description"
+                            [ngStyle]="card.isLimitedDeal ? {'color': '#ff4444', 'font-weight': 'bold'} : {}">
+                            {{ card.description }}
+                        </p>
+                    </div>
+                </mat-card>
+            </div>
+        </div>
+    </section>
+
+    <div class="gold-accent-line-separator"></div>
+
+    <section class="hall-section hall-theme-obsidian">
+        <div class="hall-content">
+            <header class="hall-header">
+                <span class="category-tag">Press</span>
+                <h2 class="hall-title">Quick News</h2>
+            </header>
+
+            <div class="symmetrical-card-grid">
+                <ng-container *ngIf="news && news.length > 0">
+                    <a *ngFor="let article of news.slice(0,3)" [href]="article.webUrl" target="_blank"
+                        class="hall-card news-link-card">
+                        <div class="image-wrapper">
+                            <img [src]="article.fields?.thumbnail" alt="News Image" class="grayscale-focus" />
+                        </div>
+                        <div class="hall-card-text">
+                            <h3 class="item-title news-title">{{ article.webTitle }}</h3>
+                            <p class="item-description" [innerHTML]="article.fields?.trailText | slice:0:100"></p>
+                            <span class="action-hint">Read Article</span>
+                        </div>
+                    </a>
+                </ng-container>
+
+                <div *ngIf="!news || news.length === 0" style="text-align: center; width: 100%; color: #d4af37;">
+                    Opening the archives...
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>

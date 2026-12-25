@@ -1,0 +1,36 @@
+<div class="hall-container">
+    <div class="hall-content">
+        <header class="hall-header">
+            <span class="category-tag">Latest Updates</span>
+            <h1 class="hall-title">The Journal</h1>
+            <div class="gold-accent-line"></div>
+        </header>
+
+        <div class="editorial-layout" *ngIf="news.length > 0">
+            <a [href]="news[0].webUrl" target="_blank" class="hero-article">
+                <div class="image-wrapper">
+                    <img [src]="news[0].fields.thumbnail" alt="Hero News" class="grayscale-focus" />
+                </div>
+                <div class="hero-text-overlay">
+                    <span class="action-hint">Featured Story</span>
+                    <h2 class="hero-title">{{ news[0].webTitle }}</h2>
+                    <p class="hero-description" [innerHTML]="news[0].fields.trailText | slice:0:250"></p>
+                </div>
+            </a>
+
+            <div class="news-grid-layout">
+                <a *ngFor="let item of news | slice:1" [href]="item.webUrl" target="_blank"
+                    class="hall-card news-link-card">
+                    <div class="image-wrapper">
+                        <img [src]="item.fields.thumbnail" alt="News Image" class="grayscale-focus" />
+                    </div>
+                    <div class="hall-card-text">
+                        <h3 class="item-title">{{ item.webTitle }}</h3>
+                        <p class="item-description" [innerHTML]="item.fields.trailText | slice:0:120"></p>
+                        <span class="action-hint">Read Article</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

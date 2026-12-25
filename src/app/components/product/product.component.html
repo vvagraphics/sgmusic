@@ -1,0 +1,83 @@
+<div class="store-container">
+    <header class="store-header">
+        <div class="header-inner">
+            <div class="search-box">
+                <input type="text" [(ngModel)]="searchQuery" (input)="applyFilters()"
+                    placeholder="Search instruments, merch, lessons..." class="underlined-input">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <nav class="category-nav">
+                <button [class.active]="!activeCategory" (click)="activeCategory = ''; applyFilters()">
+                    All Items
+                </button>
+                <button *ngFor="let cat of categories" [class.active]="activeCategory === cat.id"
+                    (click)="activeCategory = cat.id; applyFilters()">
+                    {{ cat.title }}
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <mat-progress-bar mode="indeterminate" *ngIf="isLoading" color="accent"></mat-progress-bar>
+
+    <main class="product-grid">
+        <ng-container *ngFor="let category of categories">
+            <section class="category-row" *ngIf="hasItemsInCategory(category.id)">
+                <h2 class="category-title">{{ category.title }}</h2>
+
+                <div class="carousel-container">
+                    <button class="scroll-btn left" (click)="scrollSection(category.id, 'left')">‹</button>
+
+                    <div class="horizontal-scroll" [id]="category.id" (mousedown)="startDragging($event, category.id)"
+                        (mouseup)="stopDragging(category.id)" (mouseleave)="stopDragging(category.id)"
+                        (mousemove)="moveEvent($event, category.id)">
+
+                        <div class="card" *ngFor="let p of filteredProducts | filterByCategory: category.id">
+                            <div class="card-image-wrapper" (click)="openQuickView(p)">
+                                <img [src]="p.imageUrl | secureBlob | async" [alt]="p.name" draggable="false"
+                                    (error)="updateUrl($event)">
+                            </div>
+                            <div class="card-body">
+                                <h3>{{ p.name }}</h3>
+                                <p class="price">{{ p.price | currency }}</p>
+                                <div *ngIf="p.audioUrl" class="audio-preview">
+                                    <audio controls>
+                                        <source [src]="p.audioUrl" type="audio/mpeg">
+                                    </audio>
+                                </div>
+                                <button class="buy-btn" (click)="addToCart(p)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="scroll-btn right" (click)="scrollSection(category.id, 'right')">›</button>
+                </div>
+            </section>
+        </ng-container>
+
+        <div class="empty-state" *ngIf="filteredProducts.length === 0 && !isLoading">
+            <p>No products found matching your search.</p>
+            <button class="clear-btn" (click)="searchQuery = ''; activeCategory = ''; applyFilters()">
+                Clear All Filters
+            </button>
+        </div>
+    </main>
+</div>
+
+<div class="product-modal-overlay" *ngIf="selectedProduct" (click)="closeQuickView()">
+    <div class="product-modal-content" (click)="$event.stopPropagation()">
+        <button class="close-btn" (click)="closeQuickView()">×</button>
+        <div class="modal-grid">
+            <div class="modal-image">
+                <img [src]="selectedProduct.imageUrl | secureBlob | async" [alt]="selectedProduct.name">
+            </div>
+            <div class="modal-info">
+                <h2>{{ selectedProduct.name }}</h2>
+                <p class="modal-price">{{ selectedProduct.price | currency }}</p>
+                <p class="modal-desc">{{ selectedProduct.description }}</p>
+                <button class="buy-btn" (click)="addToCart(selectedProduct)">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+</div>

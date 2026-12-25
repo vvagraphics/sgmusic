@@ -1,0 +1,218 @@
+<div class="hall-container hall-theme-obsidian">
+
+    <header class="hall-hero">
+        <div class="hall-content">
+            <header class="hall-header">
+                <span class="category-tag">Audio Programs</span>
+                <h1 class="hall-title">The Grand Archives</h1>
+                <div class="gold-accent-line"></div>
+            </header>
+        </div>
+    </header>
+
+    <section class="hall-section" id="podcast-archive">
+        <div class="hall-content">
+
+            <div class="archive-controls">
+                <input type="text" placeholder="Search shows or keywords..." class="gold-input"
+                    aria-label="Search audio shows or keywords" (input)="onSearch($event)" />
+
+                <select class="gold-select" aria-label="Filter audio archives by theme"
+                    (change)="onThemeChange($event)">
+                    <option *ngFor="let theme of availableThemes; trackBy: trackByTheme" [value]="theme">{{ theme }}
+                    </option>
+                </select>
+            </div>
+
+            <ng-container *ngFor="let show of filteredShows; let i = index; trackBy: trackByShowId">
+                <div class="show-divider" *ngIf="i > 0">
+                    <div class="diamond"></div>
+                </div>
+
+                <div class="program-card" [class.is-expanded]="show.id === expandedShowId"
+                    [class.has-active-studio]="show.id === activeShowId">
+
+                    <div class="program-summary-bar" role="button" tabindex="0"
+                        [attr.aria-expanded]="show.id === expandedShowId" (click)="toggleShow(show.id)"
+                        (keydown.enter)="toggleShow(show.id)"
+                        (keydown.space)="$event.preventDefault(); toggleShow(show.id)">
+
+                        <div class="summary-left">
+                            <div class="mini-frame">
+                                <img [src]="show.coverImage" [alt]="show.altText" />
+                            </div>
+                            <div class="summary-meta">
+                                <span class="theme-badge">{{ show.theme }}</span>
+                                <h2 class="summary-title">{{ show.showTitle }}</h2>
+                            </div>
+                        </div>
+
+                        <div class="summary-right">
+                            <div class="expected-episodes-tracker">
+                                Progress: <strong>{{ show.episodes.length }} / {{ show.expectedEpisodes }}</strong>
+                            </div>
+                            <mat-icon class="accordion-chevron">
+                                {{ show.id === expandedShowId ? 'expand_less' : 'expand_more' }}
+                            </mat-icon>
+                        </div>
+                    </div>
+
+                    <div class="program-expanded-content" *ngIf="show.id === expandedShowId">
+                        <div class="accordion-animate-wrapper">
+                            <div class="studio-split-view">
+
+                                <div class="program-identity" role="button" tabindex="0" aria-label="Collapse info bar"
+                                    (click)="toggleShow(show.id)" (keydown.enter)="toggleShow(show.id)"
+                                    (keydown.space)="$event.preventDefault(); toggleShow(show.id)">
+                                    <div class="image-frame">
+                                        <img [src]="show.coverImage" [alt]="show.altText" />
+                                    </div>
+                                    <div class="program-meta">
+                                        <p class="program-description">{{ show.showDescription }}</p>
+                                    </div>
+                                </div>
+
+                                <div class="program-tracklist">
+                                    <div class="track-item"
+                                        *ngFor="let episode of show.episodes; trackBy: trackByEpisodeId"
+                                        [class.active-track]="currentPodcast === episode"
+                                        [class.upcoming-track]="episode.status === 'upcoming'">
+
+                                        <div class="track-header">
+                                            <div class="track-info">
+                                                <span class="track-date">
+                                                    {{ episode.date | date:'longDate' }}
+                                                    <span class="upcoming-badge" *ngIf="episode.status === 'upcoming'">•
+                                                        Upcoming</span>
+                                                </span>
+                                                <h3 class="track-title">{{ episode.title }}</h3>
+                                                <p class="track-desc" *ngIf="currentPodcast !== episode">{{
+                                                    episode.description }}</p>
+                                            </div>
+
+                                            <button class="gold-play-btn" *ngIf="episode.status === 'published'"
+                                                [attr.aria-label]="(currentPodcast === episode && !player.paused) ? 'Pause ' + episode.title : 'Play ' + episode.title"
+                                                (click)="togglePlay(player)">
+                                                <mat-icon>{{ (currentPodcast === episode && !player.paused) ? 'pause' :
+                                                    'play_arrow' }}</mat-icon>
+                                            </button>
+
+                                            <div class="upcoming-lock" *ngIf="episode.status === 'upcoming'"
+                                                aria-label="Locked track">
+                                                <mat-icon>lock_clock</mat-icon>
+                                            </div>
+                                        </div>
+
+                                        <audio #player [controls]="false" (play)="onPlay(episode, player)"
+                                            (pause)="onPause()" (timeupdate)="onTimeUpdate($event)">
+                                            <source *ngIf="episode.audioSrc" [src]="episode.audioSrc" type="audio/mpeg">
+                                        </audio>
+
+                                        <div class="studio-deck-glass"
+                                            *ngIf="currentPodcast === episode && episode.status === 'published'">
+                                            <div class="studio-console">
+                                                <button class="mini-play-btn"
+                                                    [attr.aria-label]="player.paused ? 'Play podcast' : 'Pause podcast'"
+                                                    (click)="togglePlay(player); $event.stopPropagation()">
+                                                    <mat-icon>{{ player.paused ? 'play_arrow' : 'pause' }}</mat-icon>
+                                                </button>
+
+                                                <span class="time-stamp" aria-label="Current playing time">{{
+                                                    formatTime(player.currentTime) }}</span>
+
+                                                <div class="timeline-rail" role="slider" tabindex="0"
+                                                    [attr.aria-valuenow]="player.currentTime" aria-valuemin="0"
+                                                    [attr.aria-valuemax]="player.duration || 1"
+                                                    aria-label="Audio progress slider"
+                                                    (click)="seekFromBar($event, player)"
+                                                    (keydown.arrowright)="player.currentTime = player.currentTime + 5"
+                                                    (keydown.arrowleft)="player.currentTime = player.currentTime - 5">
+                                                    <div class="timeline-fill"
+                                                        [style.width.%]="(player.currentTime / (player.duration || 1)) * 100">
+                                                    </div>
+                                                    <div class="timeline-handle"
+                                                        [style.left.%]="(player.currentTime / (player.duration || 1)) * 100">
+                                                    </div>
+                                                </div>
+
+                                                <span class="time-stamp" aria-label="Total tracking duration">{{
+                                                    formatTime(player.duration) }}</span>
+
+                                                <button class="mini-icon-btn" title="Snap back to Active Word"
+                                                    aria-label="Snap back to active word transcript position"
+                                                    (click)="recenterTranscript(); $event.stopPropagation()">
+                                                    <mat-icon>my_location</mat-icon>
+                                                </button>
+
+                                                <button class="mini-icon-btn" title="View Full Screen Transcript"
+                                                    aria-label="Open fullscreen transcript view modal"
+                                                    (click)="toggleFullscreenTranscript(true); $event.stopPropagation()">
+                                                    <mat-icon>fullscreen</mat-icon>
+                                                </button>
+                                            </div>
+
+                                            <div class="transcript-scroll-area" *ngIf="activeWords.length > 0">
+                                                <span
+                                                    *ngFor="let word of activeWords; let idx = index; trackBy: trackByWordIndex"
+                                                    class="transcript-word" role="button" tabindex="0"
+                                                    [class.word-highlight]="idx === activeIndex"
+                                                    [attr.aria-current]="idx === activeIndex ? 'location' : null"
+                                                    (click)="seekTo(word.start)" (keydown.enter)="seekTo(word.start)"
+                                                    (keydown.space)="$event.preventDefault(); seekTo(word.start)">
+                                                    {{ word.text }}&nbsp;
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+
+            <div class="empty-state" *ngIf="filteredShows.length === 0">
+                <p>No archives found matching your criteria.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="transcript-modal-overlay" *ngIf="isFullscreenTranscript" role="dialog" aria-modal="true"
+        aria-labelledby="modal-title-id" (click)="toggleFullscreenTranscript(false)"
+        (keydown.escape)="toggleFullscreenTranscript(false)">
+
+        <div class="modal-content" (click)="$event.stopPropagation()" tabindex="0">
+
+            <div class="modal-action-row">
+                <button class="modal-action-btn" (click)="recenterTranscript()" title="Snap back to Active Word"
+                    aria-label="Recenter transcript position to matching speech timeline position">
+                    <mat-icon>my_location</mat-icon>
+                    <span>Recenter Spoken Text</span>
+                </button>
+
+                <button class="modal-close-btn" (click)="toggleFullscreenTranscript(false)" title="Close Overlay"
+                    aria-label="Close fullscreen modal text view">
+                    <mat-icon>close</mat-icon>
+                </button>
+            </div>
+
+            <div class="modal-header">
+                <span class="modal-subtitle">{{ currentPodcast?.title }}</span>
+                <h2 class="modal-title" id="modal-title-id">Interactive Display Transcript</h2>
+            </div>
+
+            <div class="modal-transcript-scroll-area" *ngIf="activeWords.length > 0">
+                <span *ngFor="let word of activeWords; let idx = index; trackBy: trackByWordIndex"
+                    class="modal-transcript-word" role="button" tabindex="0"
+                    [class.word-highlight]="idx === activeIndex" (click)="seekTo(word.start)"
+                    (keydown.enter)="seekTo(word.start)" (keydown.space)="$event.preventDefault(); seekTo(word.start)">
+                    {{ word.text }}&nbsp;
+                </span>
+            </div>
+        </div>
+    </div>
+
+</div>

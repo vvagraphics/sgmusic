@@ -1,0 +1,30 @@
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h3>Thank You for Registering</h3>
+
+        <div class="form-group" *ngIf="authService.userData as user">
+            <p style="text-align: center; margin-bottom: 20px; color: var(--text-primary);">
+                We have sent a confirmation email to <strong>{{user.email}}</strong>.
+            </p>
+            <p style="text-align: center; margin-bottom: 20px; color: var(--text-secondary);">
+                Please check your email and click on the link to verify your email address.
+            </p>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 15px;">
+            <button type="button" class="btn-primary" (click)="manualCheck()" [disabled]="isChecking">
+                {{ isChecking ? 'Checking...' : 'I have verified my email' }}
+            </button>
+        </div>
+
+        <div class="form-group">
+            <button type="button" class="btn-google" (click)="authService.SendVerificationMail()">
+                <i class="fas fa-redo-alt"></i> Resend Verification Email
+            </button>
+        </div>
+
+        <div class="auth-links">
+            <span>Go back to <a routerLink="/sign-in">Sign in</a></span>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,394 @@
+// ==========================================
+// 1. BRAND VARIABLES & UTILITIES
+// ==========================================
+$obsidian: #050505;
+$gold-primary: #d4af37;
+$gold-light: #f3e5ab;
+$gold-dark: #8a642a;
+$ivory: #f5f5f0;
+$ease-smooth: cubic-bezier(0.25, 1, 0.5, 1);
+
+// Kill Material Ripples globally for the hamburger to ensure a clean look
+::ng-deep .mobile-hamburger {
+  .mat-mdc-button-touch-target,
+  .mat-mdc-button-persistent-ripple,
+  .mat-mdc-focus-indicator,
+  .mat-ripple {
+    display: none !important;
+  }
+}
+
+// ==========================================
+// 2. TOOLBAR & LAYOUT
+// ==========================================
+.custom-toolbar {
+  background: transparent;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  z-index: 1000;
+
+  &.floating-toolbar {
+    position: absolute;
+    top: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.6) 0%,
+      transparent 100%
+    );
+  }
+
+  &.sticky-toolbar {
+    position: fixed;
+    top: 0;
+    background: rgba(5, 5, 5, 0.97);
+    border-bottom: 1px solid rgba($gold-primary, 0.2);
+    transition: background 0.5s ease;
+  }
+
+  // Forces solid black on non-home pages
+  &.solid-bg {
+    background: #030303 !important;
+    border-bottom: 1px solid rgba($gold-primary, 0.2);
+  }
+}
+
+.toolbar-content {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+// ==========================================
+// 3. THE MAESTRO HAMBURGER (MOBILE ONLY)
+// ==========================================
+.mobile-hamburger {
+  /* Positioning and Reset */
+  margin-top: 15px;
+  margin-left: 15px;
+  background-color: transparent !important;
+  color: $gold-primary !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  position: relative;
+  z-index: 999;
+
+  /* Kill state layer wash */
+  --mdc-icon-button-state-layer-color: transparent !important;
+
+  transition: all 0.4s $ease-smooth;
+
+  mat-icon {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+    transform: scale(1.3);
+    transition:
+      transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+      text-shadow 0.3s ease,
+      color 0.3s ease;
+  }
+
+  &:hover mat-icon {
+    transform: scale(1.4);
+    text-shadow: 0 0 15px rgba($gold-primary, 0.6);
+  }
+
+  &:active {
+    background-color: transparent !important;
+    transform: scale(0.92); // Haptic shrink
+
+    mat-icon {
+      transform: rotate(90deg) scale(1.2); // Precision Twist
+      text-shadow: 0 0 20px rgba($gold-primary, 0.9);
+      color: $gold-light !important;
+    }
+  }
+}
+
+// ==========================================
+// 4. DESKTOP NAVIGATION
+// ==========================================
+.desktop-nav-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 50px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: background 0.4s ease;
+
+  .reson-logo {
+    width: clamp(120px, 12vw, 220px);
+    filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.8));
+    transition: transform 0.5s $ease-smooth;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+}
+
+.nav-list-container {
+  display: flex;
+  gap: clamp(15px, 3vw, 45px);
+  align-items: center;
+
+  a {
+    position: relative;
+    cursor: pointer;
+    color: $ivory;
+    font-family: "Cinzel", serif;
+    font-size: clamp(1vw, 1.5vw, 1rem);
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 5px 10px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 1);
+    white-space: nowrap;
+    transition:
+      color 0.4s ease,
+      transform 0.4s ease;
+
+    // The Vertical "Baton" Hover Effect
+    &::before {
+      content: "";
+      position: absolute;
+      top: 10%;
+      left: 0;
+      width: 2px;
+      height: 80%;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        $gold-primary 50%,
+        transparent 100%
+      );
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        opacity 0.4s ease,
+        transform 0.4s ease;
+    }
+
+    &:hover {
+      color: $gold-light;
+      transform: translateY(-2px);
+      &::before {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    &.active-nav-link {
+      color: $gold-primary !important;
+      &::before {
+        opacity: 1;
+        transform: translateY(0);
+        background: $gold-primary;
+      }
+    }
+  }
+}
+
+// Dropdown Menus (Desktop)
+.nav-item-wrapper {
+  position: relative;
+
+  .dropdown-content {
+    position: absolute;
+    top: 50px;
+    left: 15px;
+    background: transparent;
+    min-width: 200px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.4s $ease-smooth;
+
+    a {
+      display: block;
+      padding: 10px 0;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 1rem;
+      text-transform: none;
+
+      &::before {
+        display: none;
+      }
+      &:hover {
+        color: $gold-primary;
+        padding-left: 10px;
+      }
+    }
+  }
+
+  &.has-dropdown:hover .dropdown-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
+
+// ==========================================
+// 5. MOBILE SIDENAV & REFRESHES
+// ==========================================
+.obsidian-sidenav {
+  background-color: $obsidian;
+  border-left: 1px solid rgba($gold-primary, 0.15);
+
+  .sidenav-header {
+    background: $obsidian;
+    color: $gold-primary;
+    font-family: "Cinzel", serif;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba($gold-primary, 0.2);
+
+    .close-menu-btn {
+      color: $ivory;
+      &:hover {
+        color: $gold-light;
+      }
+    }
+  }
+
+  // Vertical list adjustments for mobile
+  .nav-list-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 20px;
+
+    .dropdown-content {
+      position: relative;
+      top: 0;
+      left: 0;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      padding-left: 20px;
+      display: block;
+    }
+  }
+}
+
+// ==========================================
+// 6. BUFFER & UTILITIES
+// ==========================================
+.header-buffer {
+  padding-top: 100px;
+  background-color: $obsidian;
+  @media (max-width: 768px) {
+    padding-top: 50px;
+  }
+}
+
+.back-to-top {
+  position: fixed;
+  bottom: 110px;
+  right: 30px;
+  z-index: 2000;
+  background: transparent !important;
+  color: $ivory !important;
+  border: 1px solid rgba($gold-primary, 0.5) !important;
+  transition: all 0.4s ease;
+
+  @media (max-width: 850px) {
+    bottom: 155px;
+    right: 15px;
+    transform: scale(0.9);
+  }
+
+  &:hover {
+    background: rgba($gold-primary, 0.2) !important;
+    border-color: $gold-primary !important;
+    color: $gold-light !important;
+  }
+}
+/* ==========================================================================
+   1. ACCESSIBILITY CORE (Only adds features, doesn't overwrite design)
+   ========================================================================== */
+
+/* Skip Link - completely invisible until a keyboard user tabs to it */
+.skip-link {
+  position: absolute;
+  top: -1000px;
+  left: -1000px;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  z-index: 100000;
+
+  &:focus {
+    top: 0;
+    left: 0;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    background-color: #d4af37; /* Your gold */
+    color: #000;
+    padding: 12px 24px;
+    font-weight: bold;
+    text-decoration: none;
+  }
+}
+
+/* Minimal Keyboard Focus Indicator - Only shows when using Tab key */
+*:focus-visible {
+  outline: 2px solid #d4af37 !important;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   2. SURGICAL FIXES (Dropdown Logic & Logout Button)
+   ========================================================================== */
+
+.nav-item-wrapper {
+  position: relative; /* Ensures the absolute dropdown stays attached to this word */
+
+  .dropdown-content {
+    /* FIX: Absolute positioning stops the dropdown from stretching the parent's gold line */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 100;
+
+    /* Base hidden state */
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.2s ease,
+      visibility 0.2s ease;
+
+    /* The new TS logic class */
+    &.show-dropdown {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  /* Keep your original mouse hover functionality */
+  &:hover .dropdown-content {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* Strip native browser styling from the new button so it looks like your old link */
+button.logout-btn {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  padding: 0;
+}

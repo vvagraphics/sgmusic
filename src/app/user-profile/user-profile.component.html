@@ -1,0 +1,74 @@
+<div class="profile-view animate-fade-in">
+    <header class="section-header">
+        <h2 class="serif-font">Studio <span class="gold-text">Identity</span></h2>
+        <p>Manage your public persona and creator credentials.</p>
+    </header>
+
+    <div class="profile-grid">
+        <div class="glass-box identity-card">
+            <div class="avatar-upload-container">
+            <div class="avatar-wrapper" (click)="!isSaving && fileInput.click()">
+            
+                <img [src]="authService.userData?.photoURL || 'assets/default_avatar.jpg'" class="profile-avatar"
+                    [class.is-blur]="isSaving" (error)="handleImageError($event)" alt="Maestro Profile">
+            
+                <div class="role-badge" *ngIf="!isSaving">
+                    {{ authService.userRole }}
+                </div>
+            
+                <div class="upload-overlay" [class.show-sync]="isSaving">
+                    <div class="overlay-content">
+                        <i class="fas" [ngClass]="isSaving ? 'fa-spinner fa-spin' : 'fa-camera'"></i>
+                        <span>{{ isSaving ? 'Syncing...' : 'Update Photo' }}</span>
+                    </div>
+                </div>
+            
+                <input type="file" #fileInput style="display: none" (change)="uploadProfilePicture($event)" accept="image/*">
+            </div><div class="upload-requirements">
+                <p><i class="fas fa-info-circle"></i> Recommended: 1000x1000px</p>
+                <p>Max file size: 5MB (will be auto-compressed)</p>
+            </div>
+            </div>
+
+            <h3 class="gold-text">{{ authService.userData?.displayName || 'Maestro' }}</h3>
+            <p class="email-text">{{ authService.userData?.email }}</p>
+
+            <div class="identity-stats">
+                <div class="stat-item">
+                    <span class="label">Status</span>
+                    <span class="value success">Active</span>
+                </div>
+            </div>
+
+            <div class="danger-zone">
+                <button class="btn-text-danger" (click)="deactivateAccount()">
+                    <i class="fas fa-trash-alt"></i> Deactivate Account
+                </button>
+            </div>
+        </div>
+
+        <div class="glass-box settings-card">
+            <h3 class="box-title">Edit Profile</h3>
+            <form (ngSubmit)="updateProfile()" class="reson-form">
+                <div class="form-group">
+                    <label>Display Name</label>
+                    <input type="text" class="glass-input" [(ngModel)]="updatedDisplayName" name="displayName"
+                        placeholder="e.g. Jazzy Lion">
+                </div>
+
+                <div class="form-group">
+                    <label>Creator Bio</label>
+                    <textarea class="glass-input" rows="6" [(ngModel)]="updatedBio" name="bio"
+                        placeholder="Tell your musical story..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-solid-gold" [disabled]="isSaving">
+                        <i class="fas fa-sync" [class.fa-spin]="isSaving"></i>
+                        {{ isSaving ? 'Syncing...' : 'Save Changes' }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

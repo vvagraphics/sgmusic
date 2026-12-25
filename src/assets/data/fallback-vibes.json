@@ -1,0 +1,378 @@
+{
+  "vibes": [
+    {
+      "keywords": [
+        "k-pop",
+        "kpop",
+        "k pop",
+        "j-pop",
+        "jpop",
+        "j pop",
+        "c-pop",
+        "cpop",
+        "c pop",
+        "electropop",
+        "electro-pop",
+        "synth-pop",
+        "synthpop",
+        "city pop",
+        "citypop"
+      ],
+      "suggestedTags": [
+        "k-pop",
+        "j-pop",
+        "c-pop",
+        "city pop",
+        "electropop",
+        "idol harmonies",
+        "catchy hook"
+      ],
+      "imagePrompt": "vibrant colorful modern pop music concert stage neon lights celebration illustration",
+      "themeVariants": [
+        {
+          "variantName": "Bubblegum Pop Neon",
+          "primaryTheme": "#ec4899",
+          "secondaryTheme": "#4c0519",
+          "accentTheme": "#fbcfe8",
+          "surfaceTheme": "#0f0206",
+          "contrastTheme": "#fff1f2"
+        }
+      ]
+    },
+    {
+      "keywords": [
+        "dancehall",
+        "bashment",
+        "uk-dancehall",
+        "uk dancehall",
+        "ukdancehall",
+        "afro-dancehall",
+        "afrodancehall"
+      ],
+      "suggestedTags": [
+        "dancehall",
+        "afro-dancehall",
+        "bashment",
+        "modern dancehall",
+        "heavy dancehall"
+      ],
+      "imagePrompt": "neon urban dancehall club scene",
+      "themeVariants": [
+        {
+          "variantName": "Kingston Neon Gold",
+          "primaryTheme": "#eab308",
+          "secondaryTheme": "#14532d",
+          "accentTheme": "#4ade80",
+          "surfaceTheme": "#022c22",
+          "contrastTheme": "#f0fdf4"
+        }
+      ]
+    },
+    {
+      "keywords": [
+        "calypso",
+        "soca",
+        "island-vibes",
+        "island vibes",
+        "islandvibes"
+      ],
+      "suggestedTags": [
+        "calypso",
+        "soca",
+        "tropical",
+        "caribbean patois",
+        "tropical nocturnal vibe"
+      ],
+      "imagePrompt": "tropical sunset beach party illustration",
+      "themeVariants": [
+        {
+          "variantName": "Caribbean Deep Cyan",
+          "primaryTheme": "#06b6d4",
+          "secondaryTheme": "#164e63",
+          "accentTheme": "#22c55e",
+          "surfaceTheme": "#041f26",
+          "contrastTheme": "#ecfeff"
+        }
+      ]
+    },
+    {
+      "keywords": [
+        "afrobeats",
+        "afrobeat",
+        "amapiano",
+        "afro-fusion",
+        "afro fusion",
+        "afrofusion"
+      ],
+      "suggestedTags": [
+        "afrobeats",
+        "afro-fusion",
+        "west african accent",
+        "heavy log drum"
+      ],
+      "imagePrompt": "dynamic vibrant colorful pan-african rhythm pattern illustration",
+      "themeVariants": [
+        {
+          "variantName": "Savanna Green",
+          "primaryTheme": "#65a30d",
+          "secondaryTheme": "#3f6212",
+          "accentTheme": "#bef264",
+          "surfaceTheme": "#1a2e05",
+          "contrastTheme": "#f7fee7"
+        }
+      ]
+    },
+    {
+      "keywords": [
+        "uk-drill",
+        "uk drill",
+        "ukdrill",
+        "drill",
+        "3-step drill",
+        "3 step drill",
+        "3stepdrill",
+        "trap",
+        "hip-hop",
+        "hip hop",
+        "hiphop",
+        "aggressive-rap",
+        "aggressive rap"
+      ],
+      "suggestedTags": [
+        "uk drill",
+        "dark drill",
+        "trap",
+        "cinematic drill",
+        "3-step drill",
+        "sliding 808s"
+      ],
+      "imagePrompt": "gritty underground urban city street graffiti neon bass speaker illustration",
+      "themeVariants": [
+        {
+          "variantName": "Sub-Bass Red & Charcoal",
+          "primaryTheme": "#ef4444",
+          "secondaryTheme": "#18181b",
+          "accentTheme": "#fca5a5",
+          "surfaceTheme": "#09090b",
+          "contrastTheme": "#ffffff"
+        }
+      ]
+    },
+    {
+      "keywords": [
+        "r&b",
+        "rnb",
+        "r and b",
+        "soul",
+        "neo-soul",
+        "neo soul",
+        "neosoul",
+        "trapsoul",
+        "trap-soul",
+        "trap soul",
+        "smooth-rnb",
+        "smooth rnb"
+      ],
+      "suggestedTags": [
+        "90s contemporary r&b",
+        "trapsoul",
+        "k-r&b",
+        "vocal melisma"
+      ],
+      "imagePrompt": "smooth late night studio session velvet curtains warm lighting illustration",
+      "themeVariants": [
+        {
+          "variantName": "Velvet Burgundy",
+          "primaryTheme": "#be123c",
+          "secondaryTheme": "#4c0519",
+          "accentTheme": "#fda4af",
+          "surfaceTheme": "#28030d",
+          "contrastTheme": "#fff1f2"
+        }
+      ]
+    },
+    {
+      "keywords": [
+        "cyberpunk",
+        "phonk",
+        "drift-phonk",
+        "drift phonk",
+        "driftphonk",
+        "industrial-techno",
+        "industrial techno",
+        "breakcore"
+      ],
+      "suggestedTags": [
+        "cyberpunk",
+        "drift phonk",
+        "industrial techno",
+        "big beat",
+        "breakcore"
+      ],
+      "imagePrompt": "futuristic neon cyberpunk city rain dark alley illustration",
+      "themeVariants": [
+        {
+          "variantName": "Neon Matrix Green",
+          "primaryTheme": "#10b981",
+          "secondaryTheme": "#064e3b",
+          "accentTheme": "#34d399",
+          "surfaceTheme": "#022c22",
+          "contrastTheme": "#ecfdf5"
+        }
+      ]
+    },
+    {
+      "keywords": [
+        "arabic",
+        "middle-eastern",
+        "middle eastern",
+        "middleeastern",
+        "egyptian",
+        "mahraganat",
+        "arabic-trap",
+        "arabic trap"
+      ],
+      "suggestedTags": [
+        "algerian rai",
+        "egyptian mahraganat",
+        "arabic trap",
+        "khaleeji pop"
+      ],
+      "imagePrompt": "mystical desert night oasis beautiful ancient geometric arabic patterns illustration",
+      "themeVariants": [
+        {
+          "variantName": "Desert Night Indigo",
+          "primaryTheme": "#4f46e5",
+          "secondaryTheme": "#312e81",
+          "accentTheme": "#a5b4fc",
+          "surfaceTheme": "#1e1b4b",
+          "contrastTheme": "#e0e7ff"
+        }
+      ]
+    },
+    {
+      "keywords": [
+        "alt-rock",
+        "alt rock",
+        "altrock",
+        "hard-rock",
+        "hard rock",
+        "hardrock",
+        "j-rock",
+        "j rock",
+        "jrock",
+        "visual-kei",
+        "visual kei",
+        "visualkei",
+        "punk-rock",
+        "punk rock",
+        "punkrock"
+      ],
+      "suggestedTags": [
+        "alt-rock",
+        "hard rock",
+        "j-rock",
+        "visual kei",
+        "electronic rock",
+        "distorted guitars"
+      ],
+      "imagePrompt": "rock festival stage smoky atmosphere vintage guitar amp silhouette illustration",
+      "themeVariants": [
+        {
+          "variantName": "Classic Amp Crimson",
+          "primaryTheme": "#dc2626",
+          "secondaryTheme": "#450a0a",
+          "accentTheme": "#fca5a5",
+          "surfaceTheme": "#0c0202",
+          "contrastTheme": "#fef2f2"
+        }
+      ]
+    },
+    {
+      "keywords": [
+        "k-drama",
+        "kdrama",
+        "k drama",
+        "c-drama",
+        "cdrama",
+        "c drama",
+        "korean-drama-ost",
+        "korean drama ost",
+        "drama-soundtrack",
+        "drama soundtrack",
+        "emotional-ballad",
+        "emotional ballad"
+      ],
+      "suggestedTags": [
+        "k-drama ost",
+        "melodic k-drama ost",
+        "cinematic k-drama ost",
+        "korean drama ost",
+        "k-drama action ost",
+        "korean ballad",
+        "c-drama ost"
+      ],
+      "imagePrompt": "cinematic aesthetic melancholic korean drama rain night streets pastel colors illustration",
+      "themeVariants": [
+        {
+          "variantName": "Midnight Rain Blue",
+          "primaryTheme": "#2563eb",
+          "secondaryTheme": "#1e3a8a",
+          "accentTheme": "#93c5fd",
+          "surfaceTheme": "#020617",
+          "contrastTheme": "#f8fafc"
+        }
+      ]
+    },
+    {
+      "keywords": [
+        "wuxia",
+        "traditional-chinese-orchestra",
+        "traditional chinese orchestra",
+        "ancient-chinese",
+        "ancient chinese",
+        "gugak",
+        "sageuk"
+      ],
+      "suggestedTags": [
+        "ancient chinese wuxia",
+        "wuxia orchestral",
+        "cinematic wuxia hybrid",
+        "traditional chinese orchestra",
+        "urgent erhu melody",
+        "korean fusion gugak"
+      ],
+      "imagePrompt": "ancient historical traditional dynamic ink wash combat scenery illustration",
+      "themeVariants": [
+        {
+          "variantName": "Imperial Dynasty Crimson",
+          "primaryTheme": "#dc2626",
+          "secondaryTheme": "#450a0a",
+          "accentTheme": "#fef08a",
+          "surfaceTheme": "#0c0202",
+          "contrastTheme": "#fef2f2"
+        }
+      ]
+    },
+    {
+      "keywords": ["indian", "bollywood", "desi", "hindi", "punjabi"],
+      "suggestedTags": [
+        "bollywood strings",
+        "indian fusion",
+        "heavy tabla groove",
+        "cinematic fusion"
+      ],
+      "imagePrompt": "vibrant energetic colorful traditional indian festival bright rich colors illustration",
+      "themeVariants": [
+        {
+          "variantName": "Saffron Spice",
+          "primaryTheme": "#f59e0b",
+          "secondaryTheme": "#78350f",
+          "accentTheme": "#fcd34d",
+          "surfaceTheme": "#451a03",
+          "contrastTheme": "#fffbeb"
+        }
+      ]
+    }
+  ]
+}

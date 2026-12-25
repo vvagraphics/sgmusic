@@ -1,0 +1,235 @@
+$obsidian: #050505;
+$gold-primary: #d4af37;
+$ivory: #f5f5f0;
+$gold-leaf-gradient: linear-gradient(
+  135deg,
+  #8a642a 0%,
+  #d4af37 50%,
+  #f3e5ab 100%
+);
+$font-headings: "Cinzel", serif;
+$font-body: "Playfair Display", serif;
+
+.hall-container {
+  background-color: $obsidian;
+  min-height: 100vh;
+  width: 100%;
+  justify-content: flex-start;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.hall-content {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  // padding: 40px 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 80px 40px;
+  box-sizing: border-box;
+}
+
+.auth-card-wrapper {
+  width: 100%;
+  max-width: 500px;
+}
+
+.hall-card {
+  background: rgba($obsidian, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba($gold-primary, 0.15);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+  padding: 50px;
+  text-align: center;
+  animation: fadeIn 0.8s ease-out;
+}
+
+// Fixed spacing for the divider and OR text visibility
+.divider {
+  margin: 25px 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: rgba($gold-primary, 0.2);
+    z-index: 0;
+  }
+
+  span {
+    background: #0d0d0d; // Matches card background
+    padding: 0 20px;
+    position: relative;
+    color: $gold-primary;
+    font-family: $font-headings;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    z-index: 1;
+  }
+}
+
+.reson-input {
+  width: 100%;
+  background: transparent;
+  border: 1px solid rgba($gold-primary, 0.3);
+  color: $ivory;
+  padding: 12px;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+  font-family: "Playfair Display", serif;
+
+  &:focus {
+    border-color: $gold-primary;
+    outline: none;
+  }
+}
+
+// Standardized button sizing
+.gold-action-btn,
+.btn-google-reson {
+  width: 100%;
+  padding: 15px; // Unified padding height
+  font-family: $font-headings;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.gold-action-btn {
+  background: $gold-leaf-gradient;
+  color: $obsidian;
+  border: none;
+  margin: 10px 0;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba($gold-primary, 0.3);
+  }
+
+  &.outline {
+    background: transparent;
+    color: $gold-primary;
+    border: 1px solid $gold-primary;
+    &:hover {
+      background: rgba($gold-primary, 0.1);
+    }
+  }
+}
+
+.btn-google-reson {
+  background: transparent;
+  border: 1px solid rgba($ivory, 0.2);
+  color: $ivory;
+  font-family: $font-body; // Google often uses body font for "Continue with"
+  font-weight: normal;
+  font-size: 0.9rem;
+  gap: 12px;
+
+  img {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    background: rgba($ivory, 0.05);
+    border-color: rgba($ivory, 0.4);
+  }
+}
+
+.auth-links {
+  margin-top: 30px;
+  p {
+    font-family: $font-body;
+    color: rgba($ivory, 0.6);
+    font-size: 0.9rem;
+    margin: 8px 0;
+  }
+  .gold-link {
+    color: $gold-primary;
+    text-decoration: none;
+    font-family: $font-headings;
+    margin-left: 5px;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 768px) {
+  .hall-container {
+    padding-top: 40px;
+  }
+
+  .hall-content {
+    align-items: flex-start;
+    padding: 20px 10px;
+  }
+
+  .auth-card-wrapper {
+    max-width: 100%;
+  }
+
+  .hall-card {
+    padding: 30px 20px;
+
+    .hall-header {
+      margin-bottom: 2rem;
+
+      .hall-title {
+        font-size: 2rem;
+        letter-spacing: 2px;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .hall-container {
+    padding-top: 20px;
+  }
+
+  .hall-card {
+    padding: 25px 15px;
+
+    .hall-title {
+      font-size: 1.8rem;
+    }
+  }
+
+  .gold-action-btn,
+  .btn-google-reson {
+    padding: 12px;
+    font-size: 0.85rem;
+  }
+
+  .divider {
+    margin: 20px 0;
+  }
+}

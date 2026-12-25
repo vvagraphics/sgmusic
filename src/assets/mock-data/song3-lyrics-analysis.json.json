@@ -1,0 +1,40 @@
+{
+  "summary": "The lyrics of Youngdom is a repetitive chant that encapsulates the current pop culture craving for youth and the carefree feeling it represents. The meaning lies in the celebration of being young and feeling alive. It evokes the nostalgia for the past and the desire for eternal youth, joy, and freedom.",
+  "explicit": "No",
+  "language": "English",
+  "keywords": ["action", "urgency", "intensity", "change", "restlessness"],
+  "moods": [
+    {
+      "joyful": 80
+    },
+    {
+      "nostalgic": 70
+    },
+    {
+      "energetic": 60
+    },
+    {
+      "optimistic": 50
+    },
+    {
+      "lively": 40
+    }
+  ],
+  "themes": [
+    {
+      "youth": 80
+    },
+    {
+      "celebration": 70
+    },
+    {
+      "nostalgia": 60
+    },
+    {
+      "freedom": 50
+    },
+    {
+      "happiness": 40
+    }
+  ]
+}

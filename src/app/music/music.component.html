@@ -1,0 +1,146 @@
+<main class="concert-hall hall-container" role="main">
+    <div class="ai-background-container" [style.background-image]="bgImageUrl ? 'url(' + bgImageUrl + ')' : 'none'"
+        aria-hidden="true">
+        <div class="ai-overlay"></div>
+    </div>
+
+    <div class="hall-content">
+        <header class="hall-header">
+            <span class="category-tag">Acoustic Architect</span>
+            <h1 class="hall-title">The Listening Room</h1>
+            <p class="vibe-description">
+                Powered by AI to translate your current mood into the perfect sound.
+            </p>
+
+            <div class="orchestrator-trigger">
+                <button class="polymorphic-btn" (click)="askGeminiForVibe()"
+                    [disabled]="musicService.isLibraryLoading || musicService.isAiLoading"
+                    [attr.aria-busy]="musicService.isLibraryLoading || musicService.isAiLoading" aria-live="polite">
+            
+                    <mat-icon [class.spin]="musicService.isLibraryLoading || musicService.isAiLoading" aria-hidden="true">
+                        {{ musicService.isLibraryLoading ? 'sync' : (musicService.isAiLoading ? 'autorenew' : 'graphic_eq') }}
+                    </mat-icon>
+            <span class="btn-text">
+                    {{ musicService.isLibraryLoading ? 'Caching Vault...' : (musicService.isAiLoading ? 'Scanning Frequencies...' :
+                    'Vibe Check') }}</span>
+                </button>
+            </div>
+            <div class="gold-accent-line" aria-hidden="true"></div>
+        </header>
+
+        <div class="console-grid">
+            <section class="hall-card player-panel reson-panel" aria-label="Now Playing">
+                <div class="image-portal">
+                    <div class="main-image-container">
+                        <img class="main-album-art" [src]="currentSong?.albumArt || 'https://mr3anderson.pro/images/no-image.jpg'"
+                            [alt]="currentSong?.title ? 'Album art for ' + currentSong?.title : 'No album art available'" [attr.crossorigin]="null"/>
+                    </div>
+                </div>
+
+                <div class="text-center song-meta">
+                    <span class="subtitle">{{ currentSong?.artist || 'Unknown Composer' }}</span>
+                    <h2 class="item-title">{{ currentSong?.title || 'Not Playing...' }}</h2>
+                </div>
+
+                <div class="playback-controls">
+                    <button mat-icon-button (click)="playPreviousSong()" class="control-btn"
+                        aria-label="Previous Track">
+                        <mat-icon>skip_previous</mat-icon>
+                    </button>
+
+                    <button mat-fab class="polymorphic-fab" (click)="togglePlayPause()"
+                        [attr.aria-label]="paused ? 'Play' : 'Pause'">
+                        <mat-icon>{{ paused ? 'play_arrow' : 'pause' }}</mat-icon>
+                    </button>
+
+                    <button mat-icon-button (click)="playNextSong()" class="control-btn" aria-label="Next Track">
+                        <mat-icon>skip_next</mat-icon>
+                    </button>
+                </div>
+            </section>
+
+            <section class="hall-card ai-panel reson-panel" aria-labelledby="queue-header">
+                <header class="panel-header">
+                    <h3 class="item-title" id="queue-header">Current Queue</h3>
+                    <span class="subtitle">{{ priorityQueue.length + activePlaylist.length }} tracks scheduled</span>
+                </header>
+
+                <div class="vibe-playlist-scroll" role="list">
+                    <ng-container *ngIf="priorityQueue.length > 0">
+                        <h4 class="subtitle queue-label">Up Next</h4>
+                        <div class="playlist-item" *ngFor="let song of priorityQueue" role="listitem">
+                            <button class="song-info-clickable-wrapper" (click)="playNow(song)"
+                                [attr.aria-label]="'Play ' + song.title + ' by ' + song.artist">
+                                <div class="mini-art-portal">
+                                    <img [src]="song.albumArt" class="mini-art" [alt]="'Album art for ' + song.title" [attr.crossorigin]="null">
+                                </div>
+                                <div class="song-info">
+                                    <p class="t">{{ song.title }}</p>
+                                    <p class="a">{{ song.artist }}</p>
+                                </div>
+                            </button>
+                            <button mat-icon-button [matMenuTriggerFor]="songMenu" [matMenuTriggerData]="{song: song}"
+                                [attr.aria-label]="'Options for ' + song.title">
+                                <mat-icon class="dim-icon">more_vert</mat-icon>
+                            </button>
+                        </div>
+                        <hr class="queue-divider" aria-hidden="true">
+                    </ng-container>
+
+                    <div *ngIf="isAiLoading" aria-hidden="true">
+                        <div class="playlist-item" *ngFor="let dummy of [1,2,3,4,5]">
+                            <div class="skeleton-loader skeleton-img"></div>
+                            <div class="skeleton-text-container">
+                                <div class="skeleton-loader skeleton-text"></div>
+                                <div class="skeleton-loader skeleton-text short"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div *ngIf="!isAiLoading">
+                        <div class="playlist-item" *ngFor="let song of activePlaylist"
+                            [class.active]="song.title === currentSong?.title" role="listitem">
+                            <button class="song-info-clickable-wrapper" (click)="playTrack(song)"
+                                [attr.aria-current]="song.title === currentSong?.title ? 'true' : null"
+                                [attr.aria-label]="'Play ' + song.title + ' by ' + song.artist">
+                                <div class="mini-art-portal">
+                                    <img [src]="song.albumArt" class="mini-art" [alt]="'Album art for ' + song.title" [attr.crossorigin]="null">
+                                </div>
+                                <div class="song-info">
+                                    <p class="t">{{ song.title }}</p>
+                                    <p class="a">{{ song.artist }}</p>
+                                </div>
+                                <mat-icon *ngIf="song.title === currentSong?.title" class="playing-icon"
+                                    aria-hidden="true">volume_up</mat-icon>
+                            </button>
+
+                            <button mat-icon-button *ngIf="song.title !== currentSong?.title"
+                                (click)="$event.stopPropagation()" [matMenuTriggerFor]="songMenu"
+                                [matMenuTriggerData]="{song: song}" [attr.aria-label]="'Options for ' + song.title">
+                                <mat-icon class="dim-icon">more_vert</mat-icon>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="empty-state" *ngIf="activePlaylist.length === 0 && !isAiLoading" role="status">
+                        <p>Curate a vibe to populate the pool.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+
+<mat-menu #songMenu="matMenu" class="modern-menu reson-menu">
+    <ng-template matMenuContent let-song="song">
+        <button mat-menu-item (click)="playNow(song)">
+            <mat-icon>play_arrow</mat-icon><span>Play Now</span>
+        </button>
+        <button mat-menu-item (click)="playNext(song)">
+            <mat-icon>playlist_play</mat-icon><span>Play Next</span>
+        </button>
+        <button mat-menu-item (click)="addToQueue(song)">
+            <mat-icon>queue_music</mat-icon><span>Add to Queue</span>
+        </button>
+    </ng-template>
+</mat-menu>

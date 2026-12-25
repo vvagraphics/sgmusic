@@ -1,0 +1,65 @@
+<div class="reson-dashboard">
+  <div class="sidebar-overlay" [class.active]="isSidebarOpen" (click)="toggleSidebar()">
+  </div>
+
+  <aside class="sidebar" [class.open]="isSidebarOpen" [attr.aria-hidden]="!isSidebarOpen"
+       id="main-sidebar">
+    <button class="sidebar-trigger" (click)="toggleSidebar()" [attr.aria-expanded]="isSidebarOpen"
+          aria-controls="main-sidebar"
+          [attr.aria-label]="isSidebarOpen ? 'Close sidebar' : 'Open sidebar'">
+      <i class="fas" [ngClass]="isSidebarOpen ? 'fa-times' : 'fa-music'"></i>
+    </button>
+  
+    <div class="brand-section">
+      <h2 class="brand-text">RESON</h2>
+      <p class="brand-subtext">Creator Portal</p>
+    </div>
+  
+    <nav class="nav-menu">
+      <a routerLink="/dashboard" (click)="toggleSidebar()" [routerLinkActiveOptions]="{exact: true}"
+        routerLinkActive="active" class="nav-link">
+        <i class="fas fa-th-large"></i> Overview
+      </a>
+      <a routerLink="/dashboard/repertoire" (click)="toggleSidebar()" routerLinkActive="active" class="nav-link">
+        <i class="fas fa-music"></i> My Repertoire
+      </a>
+    
+      <ng-container *ngIf="authService.userRole === 'CREATOR' || authService.userRole === 'ADMIN'">
+        <div class="sidebar-divider"></div>
+        <p class="sidebar-label">Creator Studio</p>
+        <a routerLink="/dashboard/wallet" (click)="toggleSidebar()" routerLinkActive="active" class="nav-link">
+          <i class="fas fa-wallet"></i> Wallet & Payouts
+        </a>
+        <a routerLink="/dashboard/store-manager" (click)="toggleSidebar()" routerLinkActive="active" class="nav-link">
+          <i class="fas fa-box"></i> My Store
+        </a>
+      </ng-container>
+    </nav>
+  
+    <div class="sidebar-footer">
+      <div class="user-profile-summary" routerLink="/profile" (click)="toggleSidebar()">
+        <img [src]="authService.userData?.photoURL || 'assets/default-avatar.png'" class="mini-avatar">
+        <div class="user-text">
+          <span class="name">{{ authService.userData?.displayName || 'Maestro' }}</span>
+          <span class="action">Edit Profile</span>
+        </div>
+      </div>
+    
+      <button (click)="authService.SignOut()" class="btn-logout">
+        <i class="fas fa-sign-out-alt"></i>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content" [class.shifted]="isSidebarOpen">
+    <header class="dashboard-header">
+      <div class="header-titles">
+        <h1>{{ greeting }}, <span class="gold-text">{{ (authService.userData?.displayName) || 'Maestro' }}</span>.</h1>
+      </div>
+    </header>
+  
+<div class="page-container" [@routeAnimations]="prepareRoute(outlet)">
+  <router-outlet #outlet="outlet"></router-outlet>
+</div>
+  </main>
+  </div>

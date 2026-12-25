@@ -1,0 +1,164 @@
+<div class="mini-player reson-panel maestro-vault" [class.minimized]="minimized" role="region"
+    aria-label="Music Player">
+
+    <div *ngIf="notification$ | async as note" [ngClass]="['player-alert-banner', note.type]" role="alert">
+        <span class="banner-text">{{ note.message }}</span>
+        <button class="clear-banner-btn" (click)="clearNotification()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+
+    <input #scrubber type="range" class="top-scrubber" min="0" max="100" step="any" (input)="seekTo($event)"
+        aria-label="Seek playback time">
+
+    <div class="player-content-wrapper">
+        <div class="player-left-group">
+            <div class="image-wrapper vault-edge">
+                <img class="album-art grayscale-focus" [src]="currentSong?.albumArt || FALLBACK_IMAGE"
+                    (error)="handleMissingImage($event)"
+                    [alt]="currentSong?.title ? 'Album art for ' + currentSong?.title : 'No album art available'" />
+            </div>
+
+            <div class="song-details manuscript">
+                <div class="ai-status-container system-sync" *ngIf="musicService.isLibraryLoading">
+                    <div class="status-content">
+                        <mat-icon class="spin-status pulse-icon">sync</mat-icon>
+                        <div class="text-stack">
+                            <span class="status-title animate-pulse">Syncing Vault</span>
+                            <span class="status-subtitle">Caching tracking indices...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ai-status-container ai-scanning"
+                    *ngIf="!musicService.isLibraryLoading && musicService.isAiLoading">
+                    <div class="status-content">
+                        <mat-icon class="spin-status active-ai">autorenew</mat-icon>
+                        <div class="text-stack">
+                            <span class="status-title animate-pulse">Vibe Pipeline</span>
+                            <span class="status-subtitle">Scanning audio frequencies...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ai-status-container ai-error"
+                    *ngIf="!musicService.isLibraryLoading && !musicService.isAiLoading && musicService.aiErrorMessage">
+                    <div class="status-content" [matTooltip]="musicService.aiErrorMessage" matTooltipPosition="above">
+                        <mat-icon class="error-warn">error_outline</mat-icon>
+                        <div class="text-stack">
+                            <span class="status-title error-text">Vibe Check Failed</span>
+                            <span class="status-subtitle error-subtext">Tap to review pipeline error</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="track-info-wrapper"
+                    *ngIf="!musicService.isLibraryLoading && !musicService.isAiLoading && !musicService.aiErrorMessage">
+                    <div class="title-row">
+                        <h2 class="truncate-text sans-title">{{ currentSong?.title || 'Not Playing' }}</h2>
+                        <span class="hi-res-badge" *ngIf="currentSong?.isHiRes"
+                            aria-label="High Resolution Audio">HI-RES</span>
+                    </div>
+                    <h3 class="truncate-text serif-composer">{{ currentSong?.artist || 'Unknown Artist' }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="fullscreen-trigger-container hide-on-mobile">
+            <button mat-icon-button class="control-btn" (click)="openVisualizer()" aria-label="Launch Visualizer">
+                <mat-icon class="rainbow-cast-icon">cast</mat-icon>
+            </button>
+            <span class="fullscreen-text-label">FULLSCREEN</span>
+        </div>
+
+        <div class="mini-visualizer-container hide-on-mobile" aria-hidden="true">
+            <canvas #miniCanvas class="mini-canvas"></canvas>
+        </div>
+
+        <div class="player-controls">
+            <button mat-icon-button [matMenuTriggerFor]="volumeMenu" (menuOpened)="onVolumeMenuOpen()"
+                aria-label="Adjust volume">
+                <mat-icon>{{ volume === 0 ? 'volume_off' : volume < 0.5 ? 'volume_down' : 'volume_up' }}</mat-icon>
+            </button>
+
+            <button mat-button class="genre-btn" [matMenuTriggerFor]="playlistMenu"
+                aria-label="Open Vibe Pool playlist">
+                <span class="hide-on-mobile">Selection</span>
+                <mat-icon>arrow_drop_up</mat-icon>
+            </button>
+
+            <button mat-icon-button (click)="$event.stopPropagation(); playPreviousSong()"
+                class="control-btn hide-on-mobile" aria-label="Previous track">
+                <mat-icon>skip_previous</mat-icon>
+            </button>
+
+            <button mat-fab class="mini-fab" (click)="togglePlayPause()" [attr.aria-label]="paused ? 'Play' : 'Pause'"
+                [attr.aria-pressed]="!paused">
+                <mat-icon>{{ paused ? 'play_arrow' : 'pause' }}</mat-icon>
+            </button>
+
+            <button mat-icon-button (click)="playNextSong()" class="control-btn" aria-label="Next track">
+                <mat-icon>skip_next</mat-icon>
+            </button>
+
+            <button mat-icon-button class="control-btn" (click)="toggleMinimize()"
+                [attr.aria-label]="minimized ? 'Maximize player' : 'Minimize player'" [attr.aria-expanded]="!minimized">
+                <mat-icon>{{ minimized ? 'fullscreen_exit' : 'minimize' }}</mat-icon>
+            </button>
+        </div>
+    </div>
+</div>
+
+<mat-menu #playlistMenu="matMenu" class="modern-menu reson-menu mini-playlist-menu">
+    <div class="menu-header" role="heading" aria-level="3">Current Vibe Pool</div>
+    <ng-template matMenuContent>
+        <div class="song-row menu-item-row" *ngFor="let song of songs" role="none">
+            <button mat-menu-item class="song-info-clickable a11y-menu-item" (click)="playNow(song)"
+                [attr.aria-label]="'Play ' + song.title + ' by ' + song.artist">
+                <div class="menu-item-content">
+                    <img [src]="song.albumArt || FALLBACK_IMAGE" (error)="handleMissingImage($event)"
+                        [alt]="'Album art for ' + song.title" class="tiny-art">
+                    <div class="text-data">
+                        <span class="title" aria-hidden="true">{{ song.title }}</span>
+                        <span class="artist" aria-hidden="true">{{ song.artist }}</span>
+                    </div>
+                </div>
+            </button>
+            <button mat-icon-button class="menu-more-btn" (click)="$event.stopPropagation()"
+                [matMenuTriggerFor]="songMenu" [matMenuTriggerData]="{song: song}"
+                [attr.aria-label]="'Track options for ' + song.title">
+                <mat-icon>more_vert</mat-icon>
+            </button>
+        </div>
+        <div *ngIf="songs.length === 0" class="empty-menu-state" role="status">No tracks loaded.</div>
+    </ng-template>
+</mat-menu>
+
+<mat-menu #volumeMenu="matMenu" class="volume-menu-panel">
+    <div class="volume-menu-item-wrapper" (click)="$event.stopPropagation()" role="none">
+        <div class="volume-slider-container">
+            <input #volumeInput type="range" class="vertical-volume" min="0" max="1" step="0.05" [value]="volume"
+                (input)="updateVolume($event)" (keydown)="$event.stopPropagation()" aria-label="Volume"
+                aria-orientation="vertical" [attr.aria-valuenow]="volume * 100" aria-valuemin="0" aria-valuemax="100"
+                [attr.aria-valuetext]="(volume * 100 | number:'1.0-0') + ' percent'">
+            <div class="volume-label" aria-hidden="true">{{ (volume * 100) | number:'1.0-0' }}%</div>
+        </div>
+    </div>
+</mat-menu>
+
+<mat-menu #songMenu="matMenu" class="modern-menu reson-menu queue-actions-menu">
+    <ng-template matMenuContent let-song="song">
+        <button mat-menu-item (click)="playNext(song)">
+            <mat-icon>playlist_play</mat-icon>
+            <span>Play Next</span>
+        </button>
+        <button mat-menu-item (click)="addToQueue(song)">
+            <mat-icon>queue_music</mat-icon>
+            <span>Add to Queue</span>
+        </button>
+    </ng-template>
+</mat-menu>
+
+<button class="maximize-corner-btn" *ngIf="minimized" (click)="minimized = false" aria-label="Restore Player">
+    <mat-icon>library_music</mat-icon>
+</button>
